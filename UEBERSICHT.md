@@ -27,6 +27,7 @@ Kostenlos. GitHub Pages braucht bei einem kostenlosen Konto ein **öffentliches*
 
 ## Verlauf
 - 30.11.2026: Erste Version (aus dem Claude-Tracker übernommen, lokale Speicherung, App-Symbol, offline nutzbar, GitHub Pages)
+- 30.11.2026: Bedienung überarbeitet (Leiste unten, Schnellknöpfe, Uhrzeit-Rad, einfacheres Nachtragen), Resümee morgens/abends mit recherchierten Tipps
 
 ## Nächste Schritte
 - GitHub Pages einschalten (Settings → Pages → Branch `main`, Ordner `/ (root)`) und auf dem Handy installieren

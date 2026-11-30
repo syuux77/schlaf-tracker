@@ -19,46 +19,49 @@
    IDEA: ein Nachthimmel-Kärtchen wie ein Nachtlicht am Kinderbett
    PICTURE: großes Status-Kärtchen mit Mond oder Sonne, Timer und einem großen Knopf
    COLOUR and TYPE: Weiß + tiefes Nachtindigo, Himmelblau für Schläfchen, Koralle für Wachphasen; Nunito
-   LAYOUT: eine ruhige Spalte, oben Status, darunter Plan / Woche / Einträge als Reiter */
+   LAYOUT: eine Spalte, unten eine feste Navigationsleiste wie in einer App */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#12101d);--ink:light-dark(#1d1838,#f1eefb);--mut:light-dark(#6b6687,#a9a3c4);
 --card:light-dark(#f5f3fc,#1c1830);--line:light-dark(#e6e2f3,#2d2747);
 --sky:#221c4a;--night:#5546c4;--nap:#6fb6f0;--wake:#ff7b5c;--sun:#ffc24d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) max(4vw,14px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom))}
+.wrap{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) max(4vw,14px) calc(110px + env(safe-area-inset-bottom))}
 h1{font-size:20px;margin:4px 0 12px;font-weight:800}
-h2{font-size:18px;margin:26px 0 10px;font-weight:800}
+h2{font-size:18px;margin:0;font-weight:800}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 0 8px}
 .sub{color:var(--mut);font-size:14px}
-.hero{position:relative;border-radius:24px;background:var(--sky);color:#f4f1ff;padding:22px 20px 20px;overflow:hidden}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 16px;font-weight:700;color:inherit;background:none}
+button:focus-visible,.col:focus-visible{outline:3px solid var(--nap);outline-offset:2px}
+.ghost{background:var(--card);color:var(--ink)}
+.hero{position:relative;border-radius:24px;background:var(--sky);color:#f4f1ff;padding:22px 20px 18px;overflow:hidden}
 .hero.day{background:linear-gradient(170deg,#ffe7b0,#ffd38a);color:#3a2a08}
-.hero svg.art{position:absolute;right:-10px;top:-10px;width:170px;height:170px;opacity:.95;pointer-events:none}
-.mode{font-weight:700;font-size:15px;opacity:.85}
-.big{font-size:clamp(40px,12vw,56px);font-weight:800;line-height:1.05;margin:6px 0 2px;font-variant-numeric:tabular-nums}
-.info{font-size:15px;opacity:.9;max-width:30ch;min-height:44px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 16px;font-weight:700}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--nap);outline-offset:2px}
-.pri{flex:1 1 220px;min-height:60px;font-size:19px;background:#fff;color:var(--sky)}
+.hero svg.art{position:absolute;right:-10px;top:-10px;width:160px;height:160px;pointer-events:none}
+.mode{font-weight:700;font-size:15px;opacity:.85;position:relative}
+.big{font-size:clamp(40px,12vw,56px);font-weight:800;line-height:1.05;margin:6px 0 2px;font-variant-numeric:tabular-nums;position:relative}
+.info{font-size:15px;opacity:.9;max-width:32ch;min-height:22px;position:relative}
+.pri{width:100%;min-height:64px;font-size:20px;background:#fff;color:var(--sky);margin-top:16px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .day .pri{background:var(--sky);color:#fff}
-.sec{flex:1 1 160px;min-height:60px;background:rgba(255,255,255,.14);color:inherit;border:1.5px solid rgba(255,255,255,.35)}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:14px}
+.quick span{opacity:.8;flex-basis:100%}
+.quick button{flex:1 1 0;min-height:40px;padding:0 6px;font-size:14px;white-space:nowrap;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3)}
+.day .quick button{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.18)}
+.sec{width:100%;min-height:52px;margin-top:10px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35)}
 .day .sec{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.2)}
-.at{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;opacity:.9}
-input,select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
-.hero input{background:rgba(255,255,255,.9);color:#1d1838;border:0;min-height:38px}
-.tips{margin-top:14px;font-size:14px;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
-.tabs{display:flex;gap:6px;margin:18px 0 4px;background:var(--card);border-radius:14px;padding:4px}
-.tabs button{flex:1;background:transparent;color:var(--mut)}
-.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.confirm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;background:rgba(255,255,255,.95);color:#1d1838;border-radius:14px;padding:4px 4px 4px 12px;font-size:15px;font-weight:700}
+.confirm button{background:var(--night);color:#fff;min-height:38px;padding:0 12px;font-size:14px}
+.tips{margin-top:12px;font-size:14px;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
 .plan{list-style:none;margin:0;padding:0}
-.plan li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.plan li{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
 .plan .t{font-size:22px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.plan .w{font-weight:700}.plan .d{color:var(--mut);font-size:14px}
+.plan .w{font-weight:700}.plan .d{color:var(--mut);font-size:14px;display:block}
 .plan li.done{opacity:.55}.plan li.next .t{color:var(--night)}
-.plan li.next .w::after{content:"als Nächstes";margin-left:8px;font-size:12px;background:var(--night);color:#fff;border-radius:99px;padding:2px 8px;vertical-align:2px}
+.badge{font-size:12px;background:var(--night);color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.plan .add{min-height:36px;padding:0 10px;font-size:13px;background:var(--card);color:var(--night)}
 .seg{display:inline-flex;background:var(--card);border-radius:12px;padding:3px;gap:3px}
-.seg button{min-height:36px;background:transparent;color:var(--mut)}
+.seg button{min-height:36px;color:var(--mut)}
 .seg button[aria-pressed=true]{background:var(--night);color:#fff}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .kpi{background:var(--card);border-radius:16px;padding:12px 14px}
@@ -69,330 +72,458 @@ input,select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;bord
 .bar i{position:absolute;top:0;bottom:0;border-radius:4px}
 .bar i.n{background:var(--night)}.bar i.p{background:var(--nap)}.bar i.x{background:var(--wake);top:3px;bottom:3px}
 .axis{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;font-size:12px;color:var(--mut)}
-.axis div{position:relative;height:16px}.axis span{position:absolute;transform:translateX(-50%)}
+.axis div{position:relative;height:16px}.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
 td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .note{background:var(--card);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mut)}
-.ent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ent{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);border-radius:0;font-weight:400}
+.ent .arrow{color:var(--mut);font-size:20px}
 .chip{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;color:#fff;margin-right:6px}
 .chip.n{background:var(--night)}.chip.p{background:var(--nap);color:#0e2a44}
-.ghost{background:var(--card);color:var(--ink)}
-.banner{background:#fff1ec;color:#7a2a14;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav.bottom div{display:flex;width:100%;max-width:520px}
+nav.bottom button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:13px;color:var(--mut);min-height:56px}
+nav.bottom svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.bottom button[aria-current=page]{color:var(--night)}
 .ov{position:fixed;inset:0;background:rgba(10,8,25,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
-.ov.on{display:flex}
-.dlg{background:var(--bg);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px;max-height:90vh;overflow:auto}
-.dlg label{display:block;font-size:14px;color:var(--mut);margin-top:12px}.dlg label input,.dlg label select{width:100%;margin-top:4px}
-.wk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;margin-top:6px}
-.wk button{padding:0;background:var(--card);color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10}
+.ov.on{display:flex}#ovWheel{z-index:11}
+.dlg{background:var(--bg);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.dlg h2{margin-bottom:6px}
+.field{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;border-bottom:1px solid var(--line);border-radius:0;padding:0;font-weight:400}
+.field b{font-weight:800;color:var(--night);font-size:17px}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border-radius:14px;padding:4px;margin:10px 0 4px}
+.toggle button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips button{min-height:38px;background:var(--card);font-size:14px;padding:0 12px}
+.chips button[aria-pressed=true]{background:var(--night);color:#fff}
+.wk{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);min-height:48px}
+.wk .x{min-height:40px;padding:0 12px;color:#c2391b}
+.err{background:#fff1ec;color:#7a2a14;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.acts .main{flex:1 1 200px;background:var(--night);color:#fff;min-height:54px;font-size:17px}
+.wheel{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:220px;margin:6px auto 0;max-width:260px}
+.wheel::before{content:"";position:absolute;left:0;right:0;top:90px;height:40px;background:var(--card);border-radius:12px;z-index:0}
+.col{position:relative;z-index:1;height:220px;overflow-y:auto;scroll-snap-type:y mandatory;padding:90px 0;scrollbar-width:none;text-align:center;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);outline:none}
+.col::-webkit-scrollbar{display:none}
+.col div{height:40px;line-height:40px;scroll-snap-align:center;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mut)}
+.col div.on{color:var(--ink)}
+.colon{position:relative;z-index:1;font-size:26px;font-weight:800;padding:0 6px}
+.res-top{border-radius:18px;padding:16px;background:var(--sky);color:#f4f1ff;margin-bottom:12px}
+.res-top.day{background:linear-gradient(170deg,#ffe7b0,#ffd38a);color:#3a2a08}
+.res-top h2{font-size:22px;margin:0 0 2px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 10px}
+.res-top.day .stats div{background:rgba(255,255,255,.5)}
+.stats b{display:block;font-size:20px;white-space:nowrap}.stats span{font-size:13px;opacity:.85}
+.tip{background:var(--card);border-radius:16px;padding:14px 16px}
+.tip b{display:block;margin-bottom:4px}.tip small{display:block;color:var(--mut);margin-top:6px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:12;max-width:90vw}
 .toast.on{opacity:1}
-@media(prefers-reduced-motion:no-preference){.twinkle{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.3}}}
-@media(max-width:420px){.plan li{grid-template-columns:72px minmax(0,1fr)}.plan .t{font-size:19px}.row,.axis{grid-template-columns:50px minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.twinkle{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.3}}.dlg{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+@media(max-width:420px){.plan li{grid-template-columns:66px minmax(0,1fr) auto;gap:8px}.plan .t{font-size:19px}.row,.axis{grid-template-columns:50px minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Ellis Schlaf <span class="sub" id="age"></span></h1>
-  <div id="banner"></div>
-  <section class="hero" id="hero" aria-live="polite">
-    <svg class="art" id="art" viewBox="0 0 170 170" aria-hidden="true"></svg>
-    <div class="mode" id="mode">Verbinde …</div>
-    <div class="big" id="big">–</div>
-    <div class="info" id="info"></div>
-    <div class="btns" id="btns"></div>
-    <label class="at">Uhrzeit anpassen <input type="time" id="at" aria-label="Uhrzeit, leer bedeutet jetzt"> <span>(leer = jetzt)</span></label>
-    <div id="tips"></div>
-  </section>
-
-  <div class="tabs" role="tablist">
-    <button role="tab" data-v="heute">Heute</button>
-    <button role="tab" data-v="woche">Woche</button>
-    <button role="tab" data-v="eintraege">Einträge</button>
-  </div>
 
   <section id="v-heute">
-    <h2>Plan für heute</h2>
+    <div class="hero" id="hero" aria-live="polite">
+      <svg class="art" id="art" viewBox="0 0 170 170" aria-hidden="true"></svg>
+      <div class="mode" id="mode"></div>
+      <div class="big" id="big">–</div>
+      <div class="info" id="info"></div>
+      <div id="actions"></div>
+      <div id="tips"></div>
+    </div>
+    <div class="head"><h2>Plan für heute</h2><button class="ghost" data-add>+ Nachtragen</button></div>
     <ul class="plan" id="plan"></ul>
     <p class="sub" id="planNote"></p>
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px">
-      <span class="sub">Schläfchen pro Tag</span>
-      <div class="seg" id="napSeg"><button data-n="2">2</button><button data-n="1">1</button></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px">
+      <span style="display:flex;align-items:center;gap:10px"><span class="sub">Schläfchen pro Tag</span>
+      <span class="seg" id="napSeg"><button data-n="2">2</button><button data-n="1">1</button></span></span>
+      <button class="ghost" id="resBtn">Resümee ansehen</button>
     </div>
   </section>
 
   <section id="v-woche" hidden>
-    <h2>Letzte 7 Nächte</h2>
+    <div class="head" style="margin-top:6px"><h2>Letzte 7 Nächte</h2></div>
     <div class="kpis" id="kpis"></div>
-    <h2>Schlafverlauf</h2>
+    <div class="head"><h2>Schlafverlauf</h2></div>
     <div class="axis"><span></span><div id="axis"></div></div>
     <div class="tl" id="tl"></div>
     <div class="legend"><span><i style="background:var(--night)"></i>Nachtschlaf</span><span><i style="background:var(--nap)"></i>Schläfchen</span><span><i style="background:var(--wake)"></i>Nachts wach</span></div>
-    <h2>Was ist vor unruhigen Nächten anders?</h2>
+    <div class="head"><h2>Was ist vor unruhigen Nächten anders?</h2></div>
     <div id="pattern"></div>
   </section>
 
-  <section id="v-eintraege" hidden>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px">
-      <h2 style="margin:0">Einträge</h2>
-      <button class="ghost" id="addBtn">+ Nachtragen</button>
-    </div>
+  <section id="v-verlauf" hidden>
+    <div class="head" style="margin-top:6px"><h2>Alle Einträge</h2><button class="ghost" data-add>+ Nachtragen</button></div>
+    <p class="sub" style="margin:0 0 4px">Zum Ändern einfach auf einen Eintrag tippen.</p>
     <div id="list"></div>
-    <h2>Sicherung</h2>
-    <p class="sub" style="margin-top:0">Die Einträge liegen nur auf diesem Handy. Ladet ab und zu eine Sicherung herunter. Damit könnt ihr die Daten auch auf ein anderes Handy übertragen.</p>
-    <div class="btns"><button class="ghost" id="expBtn">Sicherung herunterladen</button><label class="ghost" style="display:inline-flex;align-items:center;border-radius:14px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer;background:var(--card)">Sicherung laden<input type="file" id="impFile" accept="application/json,.json" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
+    <div class="head"><h2>Sicherung</h2></div>
+    <p class="sub" style="margin-top:0">Die Einträge liegen nur auf diesem Handy. Ladet ab und zu eine Sicherung herunter – damit lassen sich die Daten auch auf ein anderes Handy übertragen.</p>
+    <div class="acts" style="margin-top:6px"><button class="ghost" id="expBtn">Sicherung herunterladen</button>
+      <label class="ghost" style="display:inline-flex;align-items:center;border-radius:14px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer;position:relative">Sicherung laden<input type="file" id="impFile" accept="application/json,.json" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
   </section>
-  <p class="sub" style="margin-top:28px">Empfehlungen sind Richtwerte nach Alter und euren Einträgen – keine ärztliche Beratung.</p>
+  <p class="sub" style="margin-top:28px">Empfehlungen und Tipps sind Richtwerte nach Alter und euren Einträgen – keine ärztliche Beratung.</p>
 </div>
 
-<div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-  <h2 id="dlgT" style="margin-top:0">Eintrag</h2>
-  <label>Art <select id="fKind"><option value="night">Nachtschlaf</option><option value="nap">Schläfchen</option></select></label>
-  <label>Eingeschlafen <input type="datetime-local" id="fStart"></label>
-  <label>Aufgewacht (leer = schläft noch) <input type="datetime-local" id="fEnd"></label>
-  <div id="wakeBox"><label style="margin-bottom:0">Nächtliche Wachphasen (von – bis)</label><div id="fWakes"></div>
-  <button class="ghost" id="addWake" style="margin-top:8px">+ Wachphase</button></div>
-  <p class="banner" id="fErr" hidden></p>
-  <div class="btns" style="margin-top:20px">
-    <button class="pri" id="fSave" style="background:var(--night);color:#fff">Speichern</button>
-    <button class="ghost" id="fCancel">Abbrechen</button>
-    <button class="ghost" id="fDel" style="color:#c2391b">Löschen</button>
-  </div>
+<nav class="bottom" aria-label="Bereiche"><div>
+  <button data-v="heute"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Heute</button>
+  <button data-v="woche"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Woche</button>
+  <button data-v="verlauf"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Einträge</button>
+</div></nav>
+
+<div class="ov" id="ovEdit"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="eT">
+  <h2 id="eT">Nachtragen</h2>
+  <div class="toggle" id="eKind"><button data-k="nap">Schläfchen</button><button data-k="night">Nachtschlaf</button></div>
+  <button class="field" id="eStart"><span>Eingeschlafen</span><b></b></button>
+  <button class="field" id="eEnd"><span>Aufgewacht</span><b></b></button>
+  <div class="chips" id="eDur"><span class="sub" style="align-self:center">Dauer:</span><button data-d="30">30 Min</button><button data-d="45">45 Min</button><button data-d="60">1 h</button><button data-d="90">1½ h</button></div>
+  <div id="eWakeBox"><div class="head" style="margin:14px 0 4px"><span style="font-weight:700">Nachts wach</span><button class="ghost" id="eAddWake" style="min-height:38px">+ Wachphase</button></div><div id="eWakes"></div></div>
+  <div class="err" id="eErr" hidden></div>
+  <div class="acts"><button class="main" id="eSave">Speichern</button><button class="ghost" id="eCancel">Abbrechen</button><button class="ghost" id="eDel" style="color:#c2391b">Löschen</button></div>
+</div></div>
+
+<div class="ov" id="ovWheel"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="wT">
+  <h2 id="wT">Uhrzeit</h2>
+  <div class="chips" id="wDays"></div>
+  <div class="wheel"><div class="col" id="wH" tabindex="0" aria-label="Stunde"></div><span class="colon">:</span><div class="col" id="wM" tabindex="0" aria-label="Minute"></div></div>
+  <div class="err" id="wErr" hidden></div>
+  <div class="acts"><button class="main" id="wOk">Übernehmen</button><button class="ghost" id="wCancel">Abbrechen</button></div>
+</div></div>
+
+<div class="ov" id="ovRes"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rT">
+  <div id="resBody"></div>
+  <div class="acts"><button class="main" id="rOk">Alles klar</button><button class="ghost" id="rNext">Anderer Tipp</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 {
-const $=s=>document.querySelector(s);
-const MIN=60000,H=3600000;
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const MIN=60000,H=3600000,ROW=40;
 const BIRTH=new Date(2025,10,13);
 const WW={2:[[150,195],[180,225],[210,270]],1:[[270,330],[270,330]]};
 const NAPDUR={2:[30,75],1:[120]},NAPMAX={2:[45,90],1:[150]},LATEST={2:[15,0],1:[15,30]};
-let db=null,sleeps=[],settings={naps:2},loaded=false,readOnly=false,busy=false,editId=null,delArm=false;
+const KEY='elli-schlaf-v1';
+let sleeps=[],settings={naps:2},lastAct=null,draft=null,wheelCb=null,resState=null;
 
+/* ---------- Tipps (recherchiert, in eigenen Worten) ---------- */
+const TIPS=[
+ {w:'m',c:'restless',t:'Lange Wachphase? Heute nicht mit einem extra langen Mittagsschlaf nachholen.',d:'Zu viel Tagschlaf ist die häufigste Ursache für stundenlanges nächtliches Wachsein – der Schlafdruck reicht dann nicht für die ganze Nacht.',s:'Today’s Parent, The Bump'},
+ {w:'m',c:'restless',t:'Aufstehzeit trotzdem einhalten.',d:'Auch nach einer schlechten Nacht morgens zur gewohnten Zeit wecken. Regelmäßigkeit ist das Wichtigste für gesunden Kinderschlaf.',s:'Apotheken Umschau'},
+ {w:'m',c:'restless',t:'Hinsetzen aus dem Stand üben.',d:'Mit 12 Monaten ziehen sich viele Kinder nachts hoch und kommen nicht wieder runter. Übt tagsüber viel, dann bleibt sie nachts seltener „stecken“.',s:'Huckleberry'},
+ {w:'m',c:'restless',t:'Unruhig und weinerlich? An die Zähne denken.',d:'Die ersten Backenzähne kommen meist zwischen dem 12. und 16. Monat. Fieber über einen Tag, Apathie oder Durchfall kommen aber meist nicht vom Zahnen – dann zum Kinderarzt.',s:'AOK'},
+ {w:'m',c:'short',t:'Kurzes Aufwachen ist normal.',d:'Kinder werden beim Wechsel der Schlafphasen etwa alle zwei Stunden kurz wach und prüfen, ob alles noch so ist wie beim Einschlafen.',s:'dm glückskind'},
+ {w:'m',c:'short',t:'Nicht sofort hochnehmen.',d:'Liegt sie kurz wach im Bett, erst einen Moment abwarten. Kein Licht, kein Handy – oft findet sie allein zurück in den Schlaf.',s:'gesundheit.gv.at'},
+ {w:'m',c:'calm',t:'Ruhige Nacht – was war gestern anders?',d:'Tagschlaf, Bettzeit, Abendritual: Unter „Woche“ vergleicht der Tracker ruhige und unruhige Nächte. So findet ihr Ellis Muster.',s:''},
+ {w:'m',c:'any',t:'Viel Bewegung am Tag.',d:'Ein geregelter Tagesablauf mit ausreichend körperlicher Aktivität ist die Grundlage für guten Schlaf in der Nacht.',s:'gesundheit.gv.at'},
+ {w:'m',c:'any',t:'Mittagsschlaf nicht zu spät.',d:'Ist sie gegen 14 Uhr wieder wach, ist sie bis zum Abend wieder richtig müde.',s:'Weleda'},
+ {w:'m',c:'any',t:'Schläfchen nicht streichen, um die Nacht zu retten.',d:'Wer tagsüber zu wenig schläft, ist abends übermüdet – und schläft eher schlechter. Lieber die Länge begrenzen.',s:'Nationwide Children’s Hospital'},
+ {w:'m',c:'any',t:'Ein oder zwei Schläfchen sind mit 12 Monaten normal.',d:'Verweigert sie mal eins, ist sie nicht gleich bereit für nur ein Schläfchen. Oft hilft es, die Wachzeit davor etwas zu verlängern.',s:'Huckleberry'},
+ {w:'m',c:'any',t:'Wie viel Schlaf braucht Elli wirklich?',d:'Im Schnitt schlafen Einjährige rund 11,5 Stunden nachts und 2,5 Stunden am Tag – der Bedarf ist aber sehr verschieden. Eure Einträge zeigen Ellis echten Bedarf.',s:'t-online'},
+ {w:'m',c:'any',t:'Anhänglich? Ein Kuscheltier darf mit ins Bett.',d:'Ab 12 Monaten ist ein kleines Kuscheltier im Bett unbedenklich. Es kann bei Trennungsangst helfen und nachts beruhigen.',s:'Romper, Nationwide Children’s Hospital'},
+ {w:'e',c:'lowday',t:'Wenig Tagschlaf heute – lieber etwas früher ins Bett.',d:'15–30 Minuten früher hinlegen, damit sie nicht übermüdet ist. Übermüdung führt eher zu unruhigen Nächten.',s:'Nationwide Children’s Hospital'},
+ {w:'e',c:'highday',t:'Viel Tagschlaf heute – Bettzeit nicht vorziehen.',d:'Zu viel Tagschlaf und eine zu frühe Bettzeit sind die häufigsten Gründe für lange nächtliche Wachphasen.',s:'Today’s Parent'},
+ {w:'e',c:'shortww',t:'Erst wenig Zeit seit dem letzten Schläfchen.',d:'Damit genug Schlafdruck da ist, lieber etwas später hinlegen oder das Ritual in Ruhe ausdehnen.',s:'dm glückskind'},
+ {w:'e',c:'longww',t:'Langer Nachmittag – heute das Ritual zügig starten.',d:'Übermüdete Kinder kommen schwerer zur Ruhe. Gähnen, Augenreiben und Quengeln sind Zeichen fürs Bett.',s:'Healthline'},
+ {w:'e',c:'any',t:'Jeden Abend das gleiche Ritual.',d:'Gleiche Schritte in gleicher Reihenfolge. In einer Studie schliefen Kinder mit festem Ritual schneller ein und wachten seltener und kürzer auf.',s:'Texas Health / Mindell'},
+ {w:'e',c:'any',t:'Fläschchen vor dem Zähneputzen, nicht im Bett.',d:'Einschlafen mit der Flasche kann Karies fördern – und Elli braucht sie sonst auch nachts zum Weiterschlafen.',s:'MedlinePlus'},
+ {w:'e',c:'any',t:'Müde, aber wach ins Bett.',d:'Wer im Arm einschläft und im Bett aufwacht, protestiert eher. Wer im Bett einschläft, findet nachts leichter allein zurück.',s:'Öko-Test'},
+ {w:'e',c:'any',t:'Kühl schlafen: 16–18 Grad.',d:'Diese Raumtemperatur wird fürs Kinderzimmer nachts empfohlen. Lieber Schlafsack statt Heizung hoch.',s:'gesundheit.gv.at'},
+ {w:'e',c:'any',t:'Nachts kein Programm.',d:'Spielen, Reden und Bildschirme machen erst richtig wach. Ruhig, dunkel und langweilig bleiben.',s:'t-online'},
+ {w:'e',c:'any',t:'Licht dimmen, leiser werden.',d:'Gedämpftes Licht, leise Stimmen und Kuscheln im Abendritual helfen beim Runterkommen.',s:'Denver Health / HealthySteps'},
+ {w:'e',c:'any',t:'Ritual 30–60 Minuten vor der Bettzeit beginnen.',d:'So weiß Elli, was kommt, und ihr habt ruhige Zeit zusammen – auch am Wochenende zur gleichen Uhrzeit.',s:'Head Start'},
+ {w:'e',c:'any',t:'Ein Kuscheltier als „Beschützer“.',d:'Ein festes Kuscheltier, das jeden Abend dazugehört, gibt Sicherheit beim Einschlafen und nachts.',s:'Denver Health'},
+ {w:'e',c:'any',t:'Bei anhaltenden Problemen abklären lassen.',d:'Häufen sich sehr unruhige Nächte mit Weinen, Ohrenfassen oder Fieber, schaut am besten der Kinderarzt nach körperlichen Ursachen.',s:'Apotheken Umschau'}
+];
+
+/* ---------- Hilfsfunktionen ---------- */
 const pad=n=>String(n).padStart(2,'0');
 const fT=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())};
 const fDur=ms=>{const m=Math.max(0,Math.round(ms/MIN));return m<60?m+' min':Math.floor(m/60)+':'+pad(m%60)+' h'};
 const fDay=ms=>new Date(ms).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'numeric'});
-const kindFor=ms=>{const h=new Date(ms).getHours();return h>=17||h<5?'night':'nap'};
 const at=(base,h,m)=>{const d=new Date(base);d.setHours(h,m,0,0);return d.getTime()};
 const dayStart=ms=>at(ms,0,0);
+const fWhen=ms=>{if(!ms)return'';const d=Math.round((dayStart(Date.now())-dayStart(ms))/864e5);return(d===0?'Heute':d===1?'Gestern':fDay(ms))+', '+fT(ms)};
+const kindFor=ms=>{const h=new Date(ms).getHours();return h>=17||h<5?'night':'nap'};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const r5=ms=>Math.round(ms/(5*MIN))*5*MIN;
 const median=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const wakeSum=s=>(s.wakes||[]).reduce((a,w)=>a+((w.e??Date.now())-w.s),0);
 const net=s=>((s.end??Date.now())-s.start)-(s.kind==='night'?wakeSum(s):0);
 const clone=o=>JSON.parse(JSON.stringify(o));
-const toLocal=ms=>{if(!ms)return'';const d=new Date(ms);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+fT(ms)};
-const fromLocal=v=>v?new Date(v).getTime():null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2800)}
 function ageText(){const n=new Date();let m=(n.getFullYear()-BIRTH.getFullYear())*12+n.getMonth()-BIRTH.getMonth();if(n.getDate()<BIRTH.getDate())m--;return m+' Monate'}
 
+/* ---------- Speicher (nur auf diesem Gerät) ---------- */
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({sleeps,settings}))}catch(e){toast('Speichern auf diesem Gerät nicht möglich.')}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');sleeps=(d.sleeps||[]).filter(s=>s&&typeof s.start==='number');if(d.settings&&(d.settings.naps===1||d.settings.naps===2))settings={naps:d.settings.naps}}catch(e){}sleeps.sort((a,b)=>b.start-a.start)}
+function save(){sleeps.sort((a,b)=>b.start-a.start);persist();renderAll()}
+const byId=id=>sleeps.find(s=>s.id===id);
+
+/* ---------- Auswertung ---------- */
 const openSleep=()=>sleeps.find(s=>s.end==null);
 function mode(){const o=openSleep();if(!o)return'awake';if(o.kind==='nap')return'nap';const w=o.wakes||[];return w.length&&w[w.length-1].e==null?'nightwake':'night'}
-function lastEnd(){return sleeps.filter(s=>s.end).reduce((a,s)=>Math.max(a,s.end),0)}
+const lastEnd=()=>sleeps.filter(s=>s.end).reduce((a,s)=>Math.max(a,s.end),0);
 function morningWake(now){const t3=at(now,3,0);return sleeps.filter(s=>s.kind==='night'&&s.end&&s.end>=t3&&s.end<=now).reduce((a,s)=>Math.max(a,s.end),0)}
-
 function history(k){
-  const nights=sleeps.filter(s=>s.kind==='night'&&s.end).sort((a,b)=>a.end-b.end);
-  const hist=Array.from({length:k+1},()=>[]),since=Date.now()-14*24*H;
-  nights.forEach(N=>{
-    if(N.end<since)return;
-    const next=nights.concat(sleeps.filter(s=>s.kind==='night'&&!s.end)).filter(s=>s.start>N.end).sort((a,b)=>a.start-b.start)[0];
-    if(!next)return;
+  const nights=sleeps.filter(s=>s.kind==='night').sort((a,b)=>a.start-b.start),hist=Array.from({length:k+1},()=>[]),since=Date.now()-14*864e5;
+  nights.forEach(N=>{if(!N.end||N.end<since)return;const next=nights.find(s=>s.start>N.end);if(!next)return;
     const naps=sleeps.filter(s=>s.kind==='nap'&&s.end&&s.start>N.end&&s.start<next.start).sort((a,b)=>a.start-b.start);
-    if(naps.length!==k)return;
-    let prev=N.end;naps.forEach((n,i)=>{hist[i].push((n.start-prev)/MIN);prev=n.end});hist[k].push((next.start-prev)/MIN);
-  });
-  return hist.map((h,i)=>{const [lo,hi]=WW[k][i],mid=(lo+hi)/2,ok=h.filter(v=>v>=60&&v<=480);
-    return ok.length>=4?{c:clamp((mid+median(ok))/2,lo,hi),p:true}:{c:mid,p:false}});
+    if(naps.length!==k)return;let prev=N.end;naps.forEach((n,i)=>{hist[i].push((n.start-prev)/MIN);prev=n.end});hist[k].push((next.start-prev)/MIN)});
+  return hist.map((h,i)=>{const [lo,hi]=WW[k][i],mid=(lo+hi)/2,ok=h.filter(v=>v>=60&&v<=480);return ok.length>=4?{c:clamp((mid+median(ok))/2,lo,hi),p:true}:{c:mid,p:false}});
 }
-
 function buildPlan(now){
-  const k=settings.naps,mw=morningWake(now),start=mw||at(now,6,15);
-  const centers=history(k);
+  const k=settings.naps,mw=morningWake(now),start=mw||at(now,6,15),centers=history(k),lt=at(now,...LATEST[k]);
   const naps=sleeps.filter(s=>s.kind==='nap'&&s.start>=start).sort((a,b)=>a.start-b.start);
   const items=[{type:'wake',state:'done',start}];let t=start,day=0;
-  for(let i=0;i<k;i++){
-    const n=naps[i];
+  for(let i=0;i<k;i++){const n=naps[i];
     if(n&&n.end){items.push({type:'nap',i,state:'done',start:n.start,end:n.end});day+=n.end-n.start;t=n.end}
-    else if(n){const wb=Math.min(n.start+NAPMAX[k][i]*MIN,at(now,...LATEST[k]),n.start+Math.max(20*MIN,150*MIN-day));
-      items.push({type:'nap',i,state:'now',start:n.start,wakeBy:wb});t=wb}
-    else{let s=t+centers[i].c*MIN,late=false;const lt=at(now,...LATEST[k]);
-      if(s+15*MIN<now){if(now<lt-20*MIN){s=now;late=true}else{items.push({type:'nap',i,state:'done',skip:true,start:s});continue}}
-      items.push({type:'nap',i,state:'plan',start:s,late,max:Math.min(NAPMAX[k][i],(lt-s)/MIN)});t=s+Math.min(NAPDUR[k][i],(lt-s)/MIN)*MIN}
-  }
-  const b=clamp(t+centers[k].c*MIN,at(now,18,0),at(now,19,45));
-  items.push({type:'bed',state:'plan',start:b});
-  const nx=items.find(x=>x.state==='now')||items.find(x=>x.state==='plan'&&x.start+15*MIN>=now);
-  if(nx&&nx.state==='plan')nx.state='next';
+    else if(n){const wb=Math.min(n.start+NAPMAX[k][i]*MIN,lt,n.start+Math.max(20*MIN,150*MIN-day));items.push({type:'nap',i,state:'now',start:n.start,wakeBy:wb});t=wb}
+    else{let s=t+centers[i].c*MIN,late=false;
+      if(s+15*MIN<now||lt-s<20*MIN){if(s+15*MIN<now&&now<lt-20*MIN){s=now;late=true}else{items.push({type:'nap',i,state:'done',skip:true,start:s});continue}}
+      items.push({type:'nap',i,state:'plan',start:s,late,max:Math.min(NAPMAX[k][i],(lt-s)/MIN)});t=s+Math.min(NAPDUR[k][i],(lt-s)/MIN)*MIN}}
+  const b=clamp(t+centers[k].c*MIN,at(now,18,0),at(now,19,45));items.push({type:'bed',state:'plan',start:b});
+  const nx=items.find(x=>x.state==='now')||items.find(x=>x.state==='plan'&&x.start+15*MIN>=now);if(nx&&nx.state==='plan')nx.state='next';
   return{items,assumed:!mw,personal:centers.some(c=>c.p)};
 }
+function nightsIn(days){const out=[],today=dayStart(Date.now());
+  for(let i=days-1;i>=0;i--){const e=today-i*864e5,lo=at(e,12,0),hi=lo+864e5;
+    out.push({e,N:sleeps.find(s=>s.kind==='night'&&s.start>=lo&&s.start<hi),naps:sleeps.filter(s=>s.kind==='nap'&&s.end&&s.start>=e&&s.start<at(e,17,0))})}
+  return out}
+const bedMin=ms=>{const d=new Date(ms);let m=d.getHours()*60+d.getMinutes();if(m<720)m+=1440;return m};
+const fMin=v=>v==null?'–':pad(Math.floor(v/60)%24)+':'+pad(Math.round(v%60));
 
+/* ---------- Heute ---------- */
 const ART={
  moon:'<circle cx="112" cy="58" r="34" fill="#fff4cf"/><circle cx="128" cy="46" r="30" fill="#221c4a"/>'+[[40,40,2.5],[70,22,1.8],[150,110,2],[90,96,1.6],[140,20,1.5]].map(([x,y,r],i)=>'<circle class="twinkle" style="animation-delay:'+i*.6+'s" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff"/>').join(''),
- sun:'<circle cx="118" cy="52" r="28" fill="#fff6d8"/><circle cx="118" cy="52" r="40" fill="#fff6d8" opacity=".35"/><circle cx="118" cy="52" r="54" fill="#fff6d8" opacity=".18"/>'
-};
+ sun:'<circle cx="118" cy="52" r="28" fill="#fff6d8"/><circle cx="118" cy="52" r="40" fill="#fff6d8" opacity=".35"/><circle cx="118" cy="52" r="54" fill="#fff6d8" opacity=".18"/>'};
+const LABEL={start:'Eingeschlafen',end:'Aufgewacht',wake:'Nachts wach',resleep:'Wieder eingeschlafen'};
 function renderHero(){
-  const now=Date.now(),m=mode(),o=openSleep(),hero=$('#hero');
-  hero.classList.toggle('day',m==='awake'||m==='nap');
-  $('#art').innerHTML=m==='awake'?ART.sun:ART.moon;
-  let modeT,big,info='',btns=[],tips='';
-  if(!loaded){modeT='Verbinde …';big='–'}
-  else if(m==='awake'){
-    const le=lastEnd();modeT='Elli ist wach';big=le?fDur(now-le):'–';
-    const p=buildPlan(now),nx=p.items.find(x=>x.state==='next'||x.state==='now');
-    info=le?'wach seit '+fT(le):'Noch keine Einträge – tippe auf „Eingeschlafen“, sobald sie schläft.';
-    if(nx&&le){const w=nx.type==='bed'?'Bettzeit':'Schläfchen';info+=' · '+w+' ideal '+fT(nx.start-15*MIN)+'–'+fT(nx.start+15*MIN)+(nx.start>now?' (in '+fDur(nx.start-now)+')':' (jetzt)')}
-    btns=[['pri','start','Eingeschlafen']];
-  }else if(m==='nap'){
-    const p=buildPlan(now),cur=p.items.find(x=>x.state==='now');
-    modeT='Schläfchen läuft';big=fDur(now-o.start);info='seit '+fT(o.start)+(cur?' · wecken spätestens '+fT(cur.wakeBy):'');
-    btns=[['pri','end','Aufgewacht']];
-  }else if(m==='night'){
-    const w=o.wakes||[],lim=Math.min(o.start+11.5*H,at(o.start+12*H,7,0));
-    modeT='Nachtschlaf';big=fDur(net(o));info='eingeschlafen '+fT(o.start)+(w.length?' · '+w.length+'× wach ('+fDur(wakeSum(o))+')':'')+' · spätestens wecken '+fT(lim);
-    btns=[['pri','wake','Nachts wach'],['sec','end','Morgens aufgestanden']];
-  }else{
-    const w=o.wakes[o.wakes.length-1];modeT='Nachts wach';big=fDur(now-w.s);info='wach seit '+fT(w.s);
-    btns=[['pri','resleep','Wieder eingeschlafen'],['sec','end','Aufgestanden (Morgen)']];
-    tips='<div class="tips">Dunkel, leise und langweilig halten · kein Spielen, kein helles Licht · immer wieder sanft hinlegen.</div>';
-  }
+  const now=Date.now(),m=mode(),o=openSleep();
+  $('#hero').classList.toggle('day',m==='awake'||m==='nap');$('#art').innerHTML=m==='awake'?ART.sun:ART.moon;
+  let modeT,big,info='',pri,sec=null,tips='';
+  if(m==='awake'){const le=lastEnd(),p=buildPlan(now),nx=p.items.find(x=>x.state==='next'||x.state==='now');
+    modeT='Elli ist wach';big=le?fDur(now-le):'–';
+    info=le?'seit '+fT(le):'Tippe auf „Eingeschlafen“, sobald sie schläft.';
+    if(nx&&le)info+=' · '+(nx.type==='bed'?'Bettzeit':'Schläfchen')+' ideal '+(nx.late||nx.start<=now?'jetzt':'um '+fT(nx.start));
+    pri='start';}
+  else if(m==='nap'){const cur=buildPlan(now).items.find(x=>x.state==='now');
+    modeT='Schläfchen läuft';big=fDur(now-o.start);info='seit '+fT(o.start)+(cur?' · spätestens wecken '+fT(cur.wakeBy):'');pri='end';}
+  else if(m==='night'){const w=o.wakes||[],lim=Math.min(o.start+11.5*H,at(o.start+12*H,7,0));
+    modeT='Nachtschlaf';big=fDur(net(o));info='seit '+fT(o.start)+(w.length?' · '+w.length+'× wach':'')+' · spätestens wecken '+fT(lim);pri='wake';sec='end';}
+  else{const w=o.wakes[o.wakes.length-1];modeT='Elli ist nachts wach';big=fDur(now-w.s);info='seit '+fT(w.s);pri='resleep';sec='end';
+    tips='<div class="tips">Dunkel, leise und langweilig halten · nicht spielen, kein helles Licht · immer wieder sanft hinlegen.</div>'}
   $('#mode').textContent=modeT;$('#big').textContent=big;$('#info').textContent=info;$('#tips').innerHTML=tips;
-  $('#btns').innerHTML=loaded&&db&&!readOnly?btns.map(([c,a,t])=>'<button class="'+c+'" data-a="'+a+'">'+t+'</button>').join(''):'';
+  const verb={start:'eingeschlafen',end:'aufgewacht',wake:'wach geworden',resleep:'eingeschlafen'}[pri];
+  let h='<button class="pri" data-a="'+pri+'">'+LABEL[pri]+'</button>'+
+    '<div class="quick"><span>Schon '+verb+'?</span><button data-q="5" data-qa="'+pri+'">vor 5 Min</button><button data-q="15" data-qa="'+pri+'">vor 15 Min</button><button data-q="30" data-qa="'+pri+'">vor 30 Min</button><button data-q="wheel" data-qa="'+pri+'">Uhrzeit …</button></div>';
+  if(sec)h+='<button class="sec" data-a="'+sec+'">'+(m==='night'?'Morgens aufgestanden':'Aufgestanden (Morgen)')+'</button>';
+  if(lastAct&&now-lastAct.when<120000&&byId(lastAct.id))h+='<div class="confirm"><span>✓ '+LABEL[lastAct.a]+' um '+fT(lastAct.t)+'</span><button data-fix>Zeit ändern</button></div>';
+  $('#actions').innerHTML=h;
 }
-
 function renderPlan(){
   const now=Date.now();
-  if(mode()==='night'||mode()==='nightwake'){$('#plan').innerHTML='<li><span class="t">–</span><span><span class="w">Nacht läuft</span><br><span class="d">Der Tagesplan erscheint, sobald Elli morgens aufsteht. Ideal: zwischen 6:00 und 6:30.</span></span></li>';$('#planNote').textContent='';return}
+  if(mode()==='night'||mode()==='nightwake'){$('#plan').innerHTML='<li><span class="t">–</span><span><span class="w">Nacht läuft</span><span class="d">Der Tagesplan erscheint, sobald Elli morgens aufsteht. Ideal: zwischen 6:00 und 6:30.</span></span><span></span></li>';$('#planNote').textContent='';return}
   const p=buildPlan(now),k=settings.naps;
-  $('#plan').innerHTML=p.items.map(x=>{
-    let w,d,t=fT(x.start);
-    if(x.type==='wake'){w='Aufgewacht';d=p.assumed?'angenommen – Aufwachen heute noch nicht erfasst':'erfasst'}
+  $('#plan').innerHTML=p.items.map((x,idx)=>{let w,d,add='';
+    if(x.type==='wake'){w='Aufgewacht';d=p.assumed?'angenommen – noch nicht erfasst':'erfasst';if(p.assumed)add='<button class="add" data-pi="night">Nacht nachtragen</button>'}
     else if(x.type==='nap'){w=k===2?(x.i===0?'1. Schläfchen':'2. Schläfchen'):'Mittagsschlaf';
-      d=x.skip?'ausgelassen – dafür eher früher ins Bett':x.state==='done'?fT(x.start)+'–'+fT(x.end)+' · '+fDur(x.end-x.start):x.state==='now'?'läuft · wecken spätestens '+fT(x.wakeBy):x.late?'Fenster ist vorbei – am besten jetzt hinlegen · höchstens '+fDur(x.max*MIN):'Fenster '+fT(x.start-15*MIN)+'–'+fT(x.start+15*MIN)+' · höchstens '+fDur(x.max*MIN)}
+      if(x.skip)d='ausgelassen – dafür eher früher ins Bett';
+      else if(x.state==='done')d=fT(x.start)+'–'+fT(x.end)+' · '+fDur(x.end-x.start);
+      else if(x.state==='now')d='läuft · spätestens wecken '+fT(x.wakeBy);
+      else d=(x.late?'am besten jetzt hinlegen':'Fenster '+fT(x.start-15*MIN)+'–'+fT(x.start+15*MIN))+' · höchstens '+fDur(x.max*MIN);
+      if(x.state==='plan'||x.state==='next'||x.skip)add='<button class="add" data-pi="'+idx+'">Nachtragen</button>'}
     else{w='Bettzeit';d='Fenster '+fT(x.start-15*MIN)+'–'+fT(x.start+15*MIN)+' · Fläschchen vorher, wach ins Bett'}
-    return'<li class="'+x.state+'"><span class="t">'+t+'</span><span><span class="w">'+w+'</span><br><span class="d">'+d+'</span></span></li>'}).join('');
+    return'<li class="'+x.state+'"><span class="t">'+fT(x.start)+'</span><span><span class="w">'+w+(x.state==='next'?'<span class="badge">als Nächstes</span>':'')+'</span><span class="d">'+d+'</span></span>'+(add||'<span></span>')+'</li>'}).join('');
+  renderPlan.items=p.items;
   $('#planNote').textContent=p.personal?'Die Zeiten passen sich an Ellis Einträge der letzten 14 Tage an.':'Die Zeiten richten sich nach Alterswerten. Nach etwa einer Woche Einträgen passen sie sich an Elli an.';
-  document.querySelectorAll('#napSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===k)));
+  $$('#napSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===k)));
 }
 
-function nightsIn(days){
-  const out=[],today=dayStart(Date.now());
-  for(let i=days-1;i>=0;i--){const e=today-i*24*H,lo=at(e,12,0),hi=lo+24*H;
-    const N=sleeps.find(s=>s.kind==='night'&&s.start>=lo&&s.start<hi);
-    const naps=sleeps.filter(s=>s.kind==='nap'&&s.end&&s.start>=e&&s.start<at(e,17,0));
-    out.push({e,N,naps});}
-  return out;
-}
+/* ---------- Woche ---------- */
 function renderWeek(){
-  const rows=nightsIn(7);
+  const rows=nightsIn(7),today=dayStart(Date.now());
   $('#axis').innerHTML=[['18',1/24],['0',7/24],['6',13/24],['12',19/24]].map(([l,p])=>'<span style="left:'+p*100+'%">'+l+' Uhr</span>').join('');
-  $('#tl').innerHTML=rows.map(r=>{const lo=at(r.e,17,0),hi=lo+24*H,pos=(a,b)=>{a=clamp(a,lo,hi);b=clamp(b,lo,hi);return'left:'+((a-lo)/24/H*100).toFixed(2)+'%;width:'+Math.max(.6,(b-a)/24/H*100).toFixed(2)+'%'};
-    let h='';const all=sleeps.filter(s=>s.start<hi&&(s.end??Date.now())>lo);
-    all.forEach(s=>{h+='<i class="'+(s.kind==='night'?'n':'p')+'" style="'+pos(s.start,s.end??Date.now())+'"></i>';(s.wakes||[]).forEach(w=>h+='<i class="x" style="'+pos(w.s,w.e??Date.now())+'"></i>')});
+  $('#tl').innerHTML=rows.map(r=>{const lo=at(r.e,17,0),hi=lo+864e5,pos=(a,b)=>{a=clamp(a,lo,hi);b=clamp(b,lo,hi);return'left:'+((a-lo)/864e5*100).toFixed(2)+'%;width:'+Math.max(.6,(b-a)/864e5*100).toFixed(2)+'%'};
+    let h='';sleeps.filter(s=>s.start<hi&&(s.end??Date.now())>lo).forEach(s=>{h+='<i class="'+(s.kind==='night'?'n':'p')+'" style="'+pos(s.start,s.end??Date.now())+'"></i>';(s.wakes||[]).forEach(w=>h+='<i class="x" style="'+pos(w.s,w.e??Date.now())+'"></i>')});
     return'<div class="row"><span>'+fDay(r.e)+'</span><div class="bar">'+h+'</div></div>'}).join('');
-  const done=rows.filter(r=>r.N&&r.N.end),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
-  const bed=avg(done.map(r=>{const d=new Date(r.N.start);let m=d.getHours()*60+d.getMinutes();if(m<720)m+=1440;return m}));
-  const dayRows=rows.filter(r=>r.e<dayStart(Date.now())),daySleep=avg(dayRows.filter(r=>r.naps.length).map(r=>r.naps.reduce((a,n)=>a+n.end-n.start,0)));
-  const restless=done.filter(r=>wakeSum(r.N)>=H).length;
-  const k=[[done.length?fDur(avg(done.map(r=>net(r.N)))):'–','Ø Nachtschlaf (ohne Wachzeit)'],[daySleep!=null?fDur(daySleep):'–','Ø Tagschlaf'],
-    [done.length?fDur(avg(done.map(r=>wakeSum(r.N)))):'–','Ø nachts wach'],[done.length?restless+' von '+done.length:'–','unruhige Nächte (≥ 1 h wach)'],
-    [bed!=null?pad(Math.floor(bed/60)%24)+':'+pad(Math.round(bed%60)):'–','Ø Einschlafzeit abends']];
+  const done=rows.filter(r=>r.N&&r.N.end),dayRows=rows.filter(r=>r.e<today&&r.naps.length);
+  const k=[[done.length?fDur(avg(done.map(r=>net(r.N)))):'–','Ø Nachtschlaf (ohne Wachzeit)'],[dayRows.length?fDur(avg(dayRows.map(r=>r.naps.reduce((a,n)=>a+n.end-n.start,0)))):'–','Ø Tagschlaf'],
+    [done.length?fDur(avg(done.map(r=>wakeSum(r.N)))):'–','Ø nachts wach'],[done.length?done.filter(r=>wakeSum(r.N)>=H).length+' von '+done.length:'–','unruhige Nächte (≥ 1 h wach)'],
+    [done.length?fMin(avg(done.map(r=>bedMin(r.N.start)))):'–','Ø Einschlafzeit abends']];
   $('#kpis').innerHTML=k.map(([b,s])=>'<div class="kpi"><b>'+b+'</b><span>'+s+'</span></div>').join('');
-  // Muster über 14 Tage
   const r14=nightsIn(15),g={u:[],r:[]};
-  r14.forEach((r,i)=>{if(!r.N||!r.N.end||r.e===dayStart(Date.now())&&!r.N.end)return;
-    const prev=r14[i-1],lastNap=r.naps.length?Math.max(...r.naps.map(n=>n.end)):null;
-    const d=new Date(r.N.start);let bm=d.getHours()*60+d.getMinutes();if(bm<720)bm+=1440;
-    (wakeSum(r.N)>=H?g.u:g.r).push({day:r.naps.reduce((a,n)=>a+n.end-n.start,0),bed:bm,ww:lastNap?r.N.start-lastNap:null,prev:prev&&prev.N&&prev.N.end?net(prev.N):null})});
+  r14.forEach((r,i)=>{if(!r.N||!r.N.end)return;const prev=r14[i-1],ln=r.naps.length?Math.max(...r.naps.map(n=>n.end)):null;
+    (wakeSum(r.N)>=H?g.u:g.r).push({day:r.naps.reduce((a,n)=>a+n.end-n.start,0),bed:bedMin(r.N.start),ww:ln?r.N.start-ln:null,prev:prev&&prev.N&&prev.N.end?net(prev.N):null})});
   if(g.u.length<2||g.r.length<2){$('#pattern').innerHTML='<div class="note">Sobald mindestens 2 unruhige und 2 ruhige Nächte erfasst sind, vergleicht der Tracker hier Tagschlaf, Bettzeit, Wachzeit vor dem Schlafen und die Nacht davor. Bisher: '+g.u.length+' unruhige, '+g.r.length+' ruhige.</div>';return}
-  const A=(arr,f)=>avg(arr.map(f).filter(v=>v!=null)),tm=v=>v==null?'–':pad(Math.floor(v/60)%24)+':'+pad(Math.round(v%60)),du=v=>v==null?'–':fDur(v);
-  const L=[['Tagschlaf davor',x=>x.day,du],['Einschlafzeit',x=>x.bed,tm],['Wachzeit vor dem Schlafen',x=>x.ww,du],['Schlaf in der Nacht davor',x=>x.prev,du]];
+  const A=(arr,f)=>avg(arr.map(f).filter(v=>v!=null)),du=v=>v==null?'–':fDur(v);
+  const L=[['Tagschlaf davor',x=>x.day,du],['Einschlafzeit',x=>x.bed,fMin],['Wachzeit vor dem Schlafen',x=>x.ww,du],['Schlaf in der Nacht davor',x=>x.prev,du]];
   $('#pattern').innerHTML='<table><thead><tr><th></th><th class="r">unruhig ('+g.u.length+')</th><th class="r">ruhig ('+g.r.length+')</th></tr></thead><tbody>'+L.map(([l,f,fm])=>'<tr><td>'+l+'</td><td class="r">'+fm(A(g.u,f))+'</td><td class="r">'+fm(A(g.r,f))+'</td></tr>').join('')+'</tbody></table><p class="sub">Letzte 14 Tage. Bei wenigen Nächten sind Unterschiede nur ein Hinweis, kein Beweis.</p>';
 }
 
+/* ---------- Einträge ---------- */
 function renderList(){
-  const L=sleeps.slice(0,40);
-  $('#list').innerHTML=L.length?L.map(s=>'<div class="ent"><div><span class="chip '+(s.kind==='night'?'n':'p')+'">'+(s.kind==='night'?'Nacht':'Schläfchen')+'</span>'+fDay(s.start)+'<br><span class="sub">'+fT(s.start)+' – '+(s.end?fT(s.end):'läuft')+' · '+fDur(net(s))+((s.wakes||[]).length?' · '+s.wakes.length+'× wach ('+fDur(wakeSum(s))+')':'')+'</span></div><button class="ghost" data-edit="'+esc(s.id)+'">Bearbeiten</button></div>').join(''):'<p class="note">Noch keine Einträge.</p>';
+  const L=sleeps.slice(0,60);
+  $('#list').innerHTML=L.length?L.map(s=>'<button class="ent" data-edit="'+esc(s.id)+'"><span><span class="chip '+(s.kind==='night'?'n':'p')+'">'+(s.kind==='night'?'Nacht':'Schläfchen')+'</span>'+fDay(s.start)+'<br><span class="sub">'+fT(s.start)+' – '+(s.end?fT(s.end):'läuft')+' · '+fDur(net(s))+((s.wakes||[]).length?' · '+s.wakes.length+'× wach ('+fDur(wakeSum(s))+')':'')+'</span></span><span class="arrow">›</span></button>').join(''):'<p class="note">Noch keine Einträge. Tippe auf „+ Nachtragen“ oder nutze den großen Knopf unter „Heute“.</p>';
 }
+function renderAll(){$('#age').textContent='· '+ageText();renderHero();renderPlan();renderWeek();renderList()}
 
-function renderAll(){$('#age').textContent='· '+ageText();renderHero();renderPlan();renderWeek();renderList();
-  $('#addBtn').hidden=!db||readOnly}
-
-function setView(v){if(!['heute','woche','eintraege'].includes(v))v='heute';
-  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));
-  ['heute','woche','eintraege'].forEach(x=>$('#v-'+x).hidden=x!==v)}
-
-function getAt(){const v=$('#at').value;if(!v)return Date.now();const [h,m]=v.split(':').map(Number);let t=at(Date.now(),h,m);if(t>Date.now()+MIN)t-=24*H;return t}
-async function write(fn){if(busy||!db)return;busy=true;try{await fn();$('#at').value=''}catch(e){if(e&&e.code==='invalid_argument'){readOnly=true;showBanner('Du kannst hier nur ansehen. Für Einträge muss der Link mit Bearbeitungsrecht geteilt sein.')}else toast('Speichern hat nicht geklappt – bitte nochmal versuchen.')}busy=false;renderAll()}
-async function act(a){
-  const o=openSleep(),t=getAt();
-  if(o&&t<=o.start){toast('Die Uhrzeit liegt vor dem Einschlafen ('+fT(o.start)+').');return}
-  if(a==='start')return write(()=>db.collection('sleeps').add({kind:kindFor(t),start:t,end:null,wakes:[]}));
-  const w=clone(o.wakes||[]);
-  if(a==='wake'){w.push({s:t,e:null});return write(()=>db.doc('sleeps/'+o.id).update({wakes:w}))}
-  if(a==='resleep'){w[w.length-1].e=t;return write(()=>db.doc('sleeps/'+o.id).update({wakes:w}))}
-  if(a==='end'){w.forEach(x=>{if(x.e==null)x.e=t});return write(()=>db.doc('sleeps/'+o.id).update({end:t,wakes:w}))}
+/* ---------- Aktionen ---------- */
+function act(a,t){
+  const now=Date.now();if(t>now+MIN)return toast('Diese Uhrzeit liegt in der Zukunft.');
+  const o=openSleep();
+  if(a==='start'){if(o)return;const prevEnd=lastEnd();if(t<prevEnd)return toast('Das liegt vor dem letzten Aufwachen ('+fT(prevEnd)+').');
+    const s={id:newId(),kind:kindFor(t),start:t,end:null,wakes:[]};sleeps.push(s);lastAct={a,id:s.id,f:'start',t,when:now};save();
+    if(s.kind==='night')showRes('e');return}
+  if(!o)return;
+  const w=o.wakes||(o.wakes=[]);
+  if(a==='wake'){const lim=w.length?w[w.length-1].e:o.start;if(t<=lim)return toast('Das liegt vor '+fT(lim)+'.');w.push({s:t,e:null});lastAct={a,id:o.id,f:'ws',i:w.length-1,t,when:now}}
+  else if(a==='resleep'){const x=w[w.length-1];if(t<=x.s)return toast('Das liegt vor dem Aufwachen ('+fT(x.s)+').');x.e=t;lastAct={a,id:o.id,f:'we',i:w.length-1,t,when:now}}
+  else if(a==='end'){const lim=Math.max(o.start,...w.map(x=>x.s));if(t<=lim)return toast('Das liegt vor '+fT(lim)+'.');w.forEach(x=>{if(x.e==null)x.e=t});o.end=t;lastAct={a,id:o.id,f:'end',t,when:now};
+    save();if(o.kind==='night')showRes('m',o);return}
+  save();
 }
+function fixLast(){const L=lastAct,s=L&&byId(L.id);if(!s)return;
+  openWheel('„'+LABEL[L.a]+'“ korrigieren',L.t,t=>{
+    if(L.f==='start'){if(s.end&&t>=s.end)return'Das liegt nach dem Aufwachen.';if((s.wakes||[]).some(w=>w.s<=t))return'Das liegt nach einer Wachphase.';s.start=t;s.kind=kindFor(t)}
+    else if(L.f==='end'){const lim=Math.max(s.start,...(s.wakes||[]).map(w=>w.s));if(t<=lim)return'Das liegt vor '+fT(lim)+'.';(s.wakes||[]).forEach(w=>{if(w.e===s.end)w.e=t});s.end=t}
+    else if(L.f==='ws'){const w=s.wakes[L.i],prev=L.i?s.wakes[L.i-1].e:s.start;if(t<=prev||(w.e&&t>=w.e))return'Die Uhrzeit passt nicht zur Wachphase.';w.s=t}
+    else if(L.f==='we'){const w=s.wakes[L.i];if(t<=w.s||(s.end&&t>s.end))return'Die Uhrzeit passt nicht zur Wachphase.';w.e=t}
+    L.t=t;save();toast('Zeit geändert auf '+fT(t));return null})}
 
-function wakeRow(s,e){const d=document.createElement('div');d.className='wk';d.innerHTML='<input type="datetime-local" aria-label="wach von"><input type="datetime-local" aria-label="wach bis"><button aria-label="Wachphase entfernen">✕</button>';
-  d.children[0].value=toLocal(s);d.children[1].value=toLocal(e);d.children[2].onclick=()=>d.remove();$('#fWakes').appendChild(d)}
-function openDlg(id){
-  editId=id;delArm=false;const s=id?sleeps.find(x=>x.id===id):{kind:'nap',start:Date.now()-H,end:Date.now(),wakes:[]};if(!s)return;
-  $('#dlgT').textContent=id?'Eintrag bearbeiten':'Eintrag nachtragen';$('#fKind').value=s.kind;$('#fStart').value=toLocal(s.start);$('#fEnd').value=toLocal(s.end);
-  $('#fWakes').innerHTML='';(s.wakes||[]).forEach(w=>wakeRow(w.s,w.e));$('#fErr').hidden=true;$('#fDel').hidden=!id;$('#fDel').textContent='Löschen';
-  $('#wakeBox').hidden=s.kind!=='night';$('#ov').classList.add('on');$('#fStart').focus()}
-const closeDlg=()=>$('#ov').classList.remove('on');
-function err(t){$('#fErr').textContent=t;$('#fErr').hidden=false}
-async function saveDlg(){
-  const kind=$('#fKind').value,start=fromLocal($('#fStart').value),end=fromLocal($('#fEnd').value);
-  if(!start)return err('Bitte die Einschlafzeit angeben.');if(end&&end<=start)return err('Aufwachen muss nach dem Einschlafen liegen.');
-  if(!end&&sleeps.some(s=>s.end==null&&s.id!==editId))return err('Es läuft schon ein Schlaf. Bitte eine Aufwachzeit angeben.');
-  const wakes=[];if(kind==='night')for(const r of $('#fWakes').children){const s=fromLocal(r.children[0].value),e=fromLocal(r.children[1].value);if(!s&&!e)continue;
-    if(!s||s<start||(end&&s>end)||(e&&e<=s))return err('Eine Wachphase liegt außerhalb der Nacht oder ist unvollständig.');wakes.push({s,e:e||(end?end:null)})}
-  wakes.sort((a,b)=>a.s-b.s);const body={kind,start,end:end||null,wakes};
-  closeDlg();await write(()=>editId?db.doc('sleeps/'+editId).set(body):db.collection('sleeps').add(body));
+/* ---------- Uhrzeit-Rad ---------- */
+function buildCol(el,n){el.innerHTML=Array.from({length:n},(_,i)=>'<div>'+pad(i)+'</div>').join('')}
+buildCol($('#wH'),24);buildCol($('#wM'),60);
+const colVal=el=>clamp(Math.round(el.scrollTop/ROW),0,el.children.length-1);
+function markCol(el){const v=colVal(el);[...el.children].forEach((c,i)=>c.classList.toggle('on',i===v))}
+['#wH','#wM'].forEach(s=>{const el=$(s);el.addEventListener('scroll',()=>markCol(el),{passive:true});
+  el.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();el.scrollTop=(colVal(el)+(e.key==='ArrowUp'?-1:1))*ROW}});
+  el.addEventListener('click',e=>{const i=[...el.children].indexOf(e.target);if(i>=0)el.scrollTo({top:i*ROW,behavior:'smooth'})})});
+let wDay=0;
+function openWheel(title,value,cb){
+  wheelCb=cb;$('#wT').textContent=title;$('#wErr').hidden=true;const now=Date.now(),v=value||now;wDay=dayStart(v);
+  const days=[2,1,0].map(d=>dayStart(now)-d*864e5);if(!days.includes(wDay))days.unshift(wDay);
+  $('#wDays').innerHTML=days.map(d=>{const k=Math.round((dayStart(now)-d)/864e5);return'<button data-day="'+d+'" aria-pressed="'+(d===wDay)+'">'+(k===0?'Heute':k===1?'Gestern':k===2?'Vorgestern':fDay(d))+'</button>'}).join('');
+  $('#ovWheel').classList.add('on');const d=new Date(v);
+  requestAnimationFrame(()=>{$('#wH').scrollTop=d.getHours()*ROW;$('#wM').scrollTop=d.getMinutes()*ROW;markCol($('#wH'));markCol($('#wM'))});
 }
-async function delDlg(){if(!delArm){delArm=true;$('#fDel').textContent='Wirklich löschen?';return}closeDlg();await write(()=>db.doc('sleeps/'+editId).delete())}
+$('#wDays').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;wDay=+b.dataset.day;$$('#wDays button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('#wOk').onclick=()=>{const t=wDay+colVal($('#wH'))*H+colVal($('#wM'))*MIN;
+  if(t>Date.now()+MIN){$('#wErr').textContent='Diese Uhrzeit liegt in der Zukunft.';$('#wErr').hidden=false;return}
+  const err=wheelCb?wheelCb(t):null;if(err){$('#wErr').textContent=err;$('#wErr').hidden=false;return}$('#ovWheel').classList.remove('on')};
+$('#wCancel').onclick=()=>$('#ovWheel').classList.remove('on');
 
-function showBanner(t){$('#banner').innerHTML=t?'<div class="banner">'+esc(t)+'</div>':''}
+/* ---------- Nachtragen / Bearbeiten ---------- */
+function openEdit(id,preset){
+  const now=Date.now();
+  if(id){const s=byId(id);if(!s)return;draft=clone(s)}
+  else if(preset)draft={id:null,wakes:[],...preset};
+  else{const h=new Date().getHours();
+    if(h<12){const st=at(now-864e5,18,30),en=Math.min(at(now,6,15),r5(now));draft={id:null,kind:'night',start:st,end:en,wakes:[]}}
+    else{const st=at(now,13,0)<now-H?at(now,13,0):r5(now-H);draft={id:null,kind:'nap',start:st,end:Math.min(st+H,r5(now)),wakes:[]}}}
+  $('#eT').textContent=id?'Eintrag ändern':'Nachtragen';$('#eDel').hidden=!id;$('#eDel').textContent='Löschen';$('#eDel').dataset.arm='';
+  $('#eErr').hidden=true;renderEdit();$('#ovEdit').classList.add('on');
+}
+function renderEdit(){const d=draft;
+  $$('#eKind button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===d.kind)));
+  $('#eStart b').textContent=fWhen(d.start);$('#eEnd b').textContent=d.end?fWhen(d.end):'läuft noch';
+  $('#eDur').hidden=d.kind!=='nap';
+  $$('#eDur [data-d]').forEach(b=>b.setAttribute('aria-pressed',String(d.end&&d.end-d.start===b.dataset.d*MIN)));
+  $('#eWakeBox').hidden=d.kind!=='night';
+  $('#eWakes').innerHTML=(d.wakes||[]).length?d.wakes.map((w,i)=>'<div class="wk"><button data-wi="'+i+'" style="padding:0;font-weight:600">'+fT(w.s)+' – '+(w.e?fT(w.e)+' <span class="sub">('+fDur(w.e-w.s)+')</span>':'läuft')+'</button><button class="x" data-wx="'+i+'" aria-label="Wachphase entfernen">Entfernen</button></div>').join(''):'<p class="sub" style="margin:4px 0">Keine Wachphasen.</p>';
+}
+function editWake(i){const d=draft,isNew=i==null,w=isNew?{s:r5(Math.min(d.start+5*H,(d.end||Date.now())-H)),e:null}:d.wakes[i];
+  openWheel('Wach geworden um',w.s,t=>{if(t<=d.start||(d.end&&t>=d.end))return'Muss zwischen Einschlafen und Aufwachen liegen.';
+    const s=t;setTimeout(()=>openWheel('Wieder eingeschlafen um',w.e||Math.min(s+30*MIN,d.end||Date.now()),t2=>{if(t2<=s)return'Muss nach '+fT(s)+' liegen.';if(d.end&&t2>d.end)return'Muss vor dem Aufwachen liegen.';
+      if(isNew)d.wakes.push({s,e:t2});else{d.wakes[i]={s,e:t2}}d.wakes.sort((a,b)=>a.s-b.s);renderEdit();return null}),60);return null})}
+$('#eKind').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){draft.kind=b.dataset.k;if(draft.kind==='nap')draft.wakes=[];renderEdit()}});
+$('#eStart').onclick=()=>openWheel('Eingeschlafen um',draft.start,t=>{if(draft.end&&t>=draft.end){const dur=draft.end-draft.start;draft.end=Math.min(t+dur,Date.now())}if(draft.end&&t>=draft.end)return'Muss vor dem Aufwachen liegen.';draft.start=t;if(!draft.id)draft.kind=kindFor(t);renderEdit();return null});
+$('#eEnd').onclick=()=>openWheel('Aufgewacht um',draft.end||Math.min(draft.start+H,Date.now()),t=>{if(t<=draft.start)return'Muss nach dem Einschlafen ('+fT(draft.start)+') liegen.';draft.end=t;renderEdit();return null});
+$('#eDur').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const en=draft.start+b.dataset.d*MIN;if(en>Date.now()+MIN)return toast('Das Ende läge in der Zukunft.');draft.end=en;renderEdit()});
+$('#eAddWake').onclick=()=>editWake(null);
+$('#eWakes').addEventListener('click',e=>{const a=e.target.closest('[data-wi]'),x=e.target.closest('[data-wx]');if(a)editWake(+a.dataset.wi);if(x){draft.wakes.splice(+x.dataset.wx,1);renderEdit()}});
+$('#eSave').onclick=()=>{const d=draft,err=t=>{$('#eErr').textContent=t;$('#eErr').hidden=false};
+  if(!d.end&&sleeps.some(s=>s.end==null&&s.id!==d.id))return err('Es läuft schon ein Schlaf. Bitte eine Aufwachzeit wählen.');
+  if(d.end&&d.end<=d.start)return err('Aufwachen muss nach dem Einschlafen liegen.');
+  const clash=sleeps.find(s=>s.id!==d.id&&s.start<(d.end||Date.now())&&(s.end||Date.now())>d.start);
+  if(clash)return err('Überschneidet sich mit einem anderen Eintrag ('+fT(clash.start)+'–'+(clash.end?fT(clash.end):'läuft')+').');
+  const body={id:d.id||newId(),kind:d.kind,start:d.start,end:d.end||null,wakes:d.kind==='night'?(d.wakes||[]).filter(w=>w.s>d.start&&(!d.end||w.s<d.end)):[]};
+  const i=sleeps.findIndex(s=>s.id===body.id);if(i>=0)sleeps[i]=body;else sleeps.push(body);
+  $('#ovEdit').classList.remove('on');save();toast(d.id?'Gespeichert':'Nachgetragen')};
+$('#eCancel').onclick=()=>$('#ovEdit').classList.remove('on');
+$('#eDel').onclick=()=>{const b=$('#eDel');if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Wirklich löschen?';return}sleeps=sleeps.filter(s=>s.id!==draft.id);$('#ovEdit').classList.remove('on');save();toast('Gelöscht')};
 
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.a)act(b.dataset.a);else if(b.dataset.v){location.hash=b.dataset.v;setView(b.dataset.v)}
-  else if(b.dataset.edit!=null){if(!readOnly&&db)openDlg(b.dataset.edit)}
-  else if(b.dataset.n&&db&&!readOnly){const n=+b.dataset.n;if(n!==settings.naps){settings={...settings,naps:n};renderAll();write(()=>db.doc('settings/main').set({naps:n}))}}});
-$('#addBtn').onclick=()=>openDlg(null);$('#addWake').onclick=()=>wakeRow(null,null);
-$('#fKind').onchange=()=>$('#wakeBox').hidden=$('#fKind').value!=='night';
-$('#fSave').onclick=saveDlg;$('#fCancel').onclick=closeDlg;$('#fDel').onclick=delDlg;
-$('#ov').onclick=e=>{if(e.target.id==='ov')closeDlg()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+/* ---------- Resümee ---------- */
+function pickTip(w,conds,shift){
+  let pool=TIPS.filter(t=>t.w===w&&conds.includes(t.c));const any=TIPS.filter(t=>t.w===w&&t.c==='any');
+  const dayN=Math.floor(dayStart(Date.now())/864e5)+(w==='e'?3:0);
+  if(pool.length&&shift===0)return pool[dayN%pool.length];
+  const list=pool.concat(any);return list[(dayN+shift)%list.length]}
+function showRes(type,night,shift=0){
+  const now=Date.now();let html,conds;
+  if(type==='m'){const N=night||sleeps.find(s=>s.kind==='night'&&s.end);if(!N){toast('Noch keine abgeschlossene Nacht erfasst.');return}
+    const ws=wakeSum(N),n=(N.wakes||[]).length,prev=sleeps.filter(s=>s.kind==='night'&&s.end&&s.id!==N.id&&s.start<N.start).slice(0,7),pa=avg(prev.map(net)),diff=pa!=null?net(N)-pa:null;
+    conds=ws>=H?['restless']:n?['short']:['calm'];
+    const head=ws>=H?'Unruhige Nacht':ws>=20*MIN?'Durchwachsene Nacht':'Ruhige Nacht';
+    html='<div class="res-top"><span class="sub" style="color:inherit;opacity:.8">Guten Morgen! Resümee der Nacht</span><h2 id="rT">'+head+'</h2>'+
+      (diff!=null?'<span style="opacity:.9">'+fDur(Math.abs(diff))+(diff>=0?' mehr':' weniger')+' Schlaf als im Schnitt der letzten Nächte</span>':'')+
+      '<div class="stats"><div><b>'+fT(N.start)+'</b><span>eingeschlafen</span></div><div><b>'+fT(N.end)+'</b><span>aufgewacht</span></div><div><b>'+fDur(net(N))+'</b><span>geschlafen</span></div><div><b>'+(n?n+'× · '+fDur(ws):'gar nicht')+'</b><span>nachts wach</span></div></div></div>';}
+  else{const mw=morningWake(now)||at(now,6,15),naps=sleeps.filter(s=>s.kind==='nap'&&s.end&&s.start>=mw),day=naps.reduce((a,s)=>a+s.end-s.start,0),
+      o=openSleep(),bed=o&&o.kind==='night'?o.start:now,ln=naps.length?Math.max(...naps.map(s=>s.end)):mw,ww=bed-ln;
+    conds=[];if(day<60*MIN)conds.push('lowday');if(day>150*MIN)conds.push('highday');if(ww<210*MIN)conds.push('shortww');if(ww>300*MIN)conds.push('longww');
+    html='<div class="res-top"><span class="sub" style="color:inherit;opacity:.8">Resümee des Tages</span><h2 id="rT">Gute Nacht, Elli</h2>'+
+      '<div class="stats"><div><b>'+fT(bed)+'</b><span>eingeschlafen</span></div><div><b>'+fDur(day)+'</b><span>Tagschlaf ('+naps.length+'×)</span></div><div><b>'+fDur(ww)+'</b><span>wach vor dem Schlafen</span></div><div><b>'+fT(mw)+'</b><span>aufgewacht am Morgen</span></div></div></div>';}
+  const tip=pickTip(type,conds,shift);
+  html+='<div class="tip"><b>'+esc(tip.t)+'</b>'+esc(tip.d)+(tip.s?'<small>Quelle: '+esc(tip.s)+'</small>':'')+'</div>';
+  resState={type,night,shift};$('#resBody').innerHTML=html;$('#ovRes').classList.add('on');
+}
+$('#rOk').onclick=()=>$('#ovRes').classList.remove('on');
+$('#rNext').onclick=()=>{if(resState)showRes(resState.type,resState.night,resState.shift+1)};
+$('#resBtn').onclick=()=>{const m=mode();showRes(m==='night'||m==='nightwake'?'e':'m')};
+
+/* ---------- Navigation & Klicks ---------- */
+function setView(v){if(!['heute','woche','verlauf'].includes(v))v='heute';
+  $$('nav.bottom button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));$$('nav.bottom button[aria-current]').forEach(b=>b.setAttribute('aria-current','page'));
+  ['heute','woche','verlauf'].forEach(x=>$('#v-'+x).hidden=x!==v);try{window.scrollTo(0,0)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.a)act(D.a,Date.now());
+  else if(D.q){if(D.q==='wheel')openWheel(LABEL[D.qa]+' um',Date.now(),t=>{const before=lastAct;act(D.qa,t);return lastAct===before?'Diese Uhrzeit passt nicht.':null});else act(D.qa,Date.now()-D.q*MIN)}
+  else if(D.fix!=null)fixLast();
+  else if(D.v){if(location.hash!=='#'+D.v)location.hash=D.v;else setView(D.v)}
+  else if(D.add!=null)openEdit(null);
+  else if(D.edit!=null)openEdit(D.edit);
+  else if(D.pi!=null){const now=Date.now();if(D.pi==='night'){openEdit(null,{kind:'night',start:at(now-864e5,18,30),end:Math.min(at(now,6,15),now)});return}
+    const x=renderPlan.items[+D.pi],k=settings.naps,st=r5(Math.min(x.start,now-20*MIN));openEdit(null,{kind:'nap',start:st,end:Math.min(st+NAPDUR[k][x.i]*MIN,r5(now))})}
+  else if(D.n){const n=+D.n;if(n!==settings.naps){settings={naps:n};save()}}});
+$$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const top=[...$$('.ov.on')].pop();if(top)top.classList.remove('on')}});
 window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));
-// Lokale Speicherung auf diesem Gerät
-const KEY='elli-schlaf-v1';
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({sleeps,settings}))}catch(e){toast('Speichern auf diesem Gerät nicht möglich.')}}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');sleeps=(d.sleeps||[]).filter(s=>s&&typeof s.start==='number');if(d.settings&&(d.settings.naps===1||d.settings.naps===2))settings={naps:d.settings.naps}}catch(e){}sleeps.sort((a,b)=>b.start-a.start)}
-const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-db={collection:()=>({add:async b=>{sleeps.push({id:newId(),...clone(b)});sleeps.sort((a,b)=>b.start-a.start);persist()}}),
-  doc:p=>{const [c,id]=p.split('/');return{
-    update:async b=>{const s=sleeps.find(x=>x.id===id);if(s)Object.assign(s,clone(b));persist()},
-    set:async b=>{if(c==='settings'){settings={naps:b.naps};persist();return}const i=sleeps.findIndex(x=>x.id===id);if(i>=0)sleeps[i]={id,...clone(b)};sleeps.sort((a,b)=>b.start-a.start);persist()},
-    delete:async()=>{sleeps=sleeps.filter(x=>x.id!==id);persist()}}}};
-load();loaded=true;
-window.addEventListener('storage',e=>{if(e.key===KEY){load();renderAll()}});
+
+/* ---------- Sicherung ---------- */
+$('#expBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'elli-schlaf',version:1,exported:new Date().toISOString(),sleeps,settings},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);const d=new Date();a.download='elli-schlaf-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+$('#impFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());let n=0;
+  (d.sleeps||[]).filter(s=>s&&typeof s.start==='number'&&(s.kind==='night'||s.kind==='nap')).forEach(s=>{const id=String(s.id||newId());
+    if(!sleeps.some(x=>x.id===id||x.start===s.start)){sleeps.push({id,kind:s.kind,start:s.start,end:typeof s.end==='number'?s.end:null,wakes:Array.isArray(s.wakes)?s.wakes.filter(w=>w&&typeof w.s==='number'):[]});n++}});
+  save();toast(n+' Einträge übernommen')}catch(err){toast('Diese Datei ist keine gültige Sicherung.')}e.target.value=''};
+
+/* ---------- Start ---------- */
+load();window.addEventListener('storage',e=>{if(e.key===KEY){load();renderAll()}});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-// Sicherung
-$('#expBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'elli-schlaf',version:1,exported:new Date().toISOString(),sleeps,settings},null,1)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='elli-schlaf-'+toLocal(Date.now()).slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
-$('#impFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const inc=(d.sleeps||[]).filter(s=>s&&typeof s.start==='number'&&(s.kind==='night'||s.kind==='nap'));
-  let n=0;inc.forEach(s=>{const id=String(s.id||newId());if(!sleeps.some(x=>x.id===id||x.start===s.start)){sleeps.push({id,kind:s.kind,start:s.start,end:typeof s.end==='number'?s.end:null,wakes:Array.isArray(s.wakes)?s.wakes.filter(w=>typeof w.s==='number'):[]});n++}});
-  sleeps.sort((a,b)=>b.start-a.start);persist();renderAll();toast(n+' Einträge übernommen')}catch(err){toast('Diese Datei ist keine gültige Sicherung.')}e.target.value=''};
 setView(location.hash.slice(1));renderAll();
-setInterval(()=>{if(loaded)renderHero()},30000);
-
+setInterval(renderHero,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAll()});
 }
 </script>
 </body>
