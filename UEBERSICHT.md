@@ -30,6 +30,7 @@ Kostenlos. GitHub Pages braucht bei einem kostenlosen Konto ein **öffentliches*
 - 30.11.2026: Bedienung überarbeitet (Leiste unten, Schnellknöpfe, Uhrzeit-Rad, einfacheres Nachtragen), Resümee morgens/abends mit recherchierten Tipps
 - 30.11.2026: Nachtbewertung (3 Smileys, altersgerechte Stichwörter, Notiz) mit Auswertung in der App und persönlichen Tipps
 - 01.12.2026: Farbige, antippbare Karten zum Ändern, automatische Nachtansicht ab 19 Uhr, Tagesereignisse im Abend-Resümee (fließen in die Auswertung ein)
+- 01.12.2026: „Uhrzeit“ ohne Punkte, sanfte Grüntöne im Hintergrund und bei Knöpfen
 
 ## Nächste Schritte
 - GitHub Pages einschalten (Settings → Pages → Branch `main`, Ordner `/ (root)`) und auf dem Handy installieren

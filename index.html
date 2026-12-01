@@ -21,14 +21,14 @@
    COLOUR and TYPE: Pastell am Tag (Sonne gelb, Schläfchen himmelblau, Nacht lila, Bett flieder, Wach koralle), ab 19 Uhr dunkles Nachtindigo; Nunito
    LAYOUT: eine Spalte, unten eine feste Navigationsleiste wie in einer App */
 :root{color-scheme:light dark;
---bg:light-dark(#fbfaff,#120f29);--ink:light-dark(#1d1838,#f1eefb);--mut:light-dark(#6b6687,#aaa4cc);
---card:light-dark(#f1eefb,#1f1b42);--line:light-dark(#e6e2f3,#2e2955);
+--bg:light-dark(#f4fbf7,#120f29);--ink:light-dark(#1d1838,#f1eefb);--mut:light-dark(#6b6687,#aaa4cc);
+--card:light-dark(#e4f4ec,#1f1b42);--line:light-dark(#d5ebe0,#2e2955);--mint:light-dark(#c6ead6,#173a35);--gink:light-dark(#1d7556,#7fe0bd);--green:#2bb38a;
 --sky:#221c4a;--night:#6c5ce7;--nap:#3fa0ec;--wake:#ff7b5c;--sun:#f2a516;--bed:#a46be0;
 --napbg:light-dark(#dff0ff,#16314f);--nightbg:light-dark(#e9e4ff,#2a2462);--sunbg:light-dark(#fff0cf,#3a2c10);--bedbg:light-dark(#f4e6ff,#34204f);--corbg:light-dark(#ffe5dd,#4a221c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);background-image:radial-gradient(130% 420px at 50% -80px,var(--mint),transparent 72%),radial-gradient(90% 300px at 100% 100%,color-mix(in srgb,var(--mint) 60%,transparent),transparent 70%);background-attachment:scroll,fixed;background-repeat:no-repeat;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) max(4vw,14px) calc(110px + env(safe-area-inset-bottom))}
 h1{font-size:20px;margin:4px 0 12px;font-weight:800}
 h2{font-size:18px;margin:0;font-weight:800}
@@ -36,7 +36,7 @@ h2{font-size:18px;margin:0;font-weight:800}
 .sub{color:var(--mut);font-size:14px}
 button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 16px;font-weight:700;color:inherit;background:none}
 button:focus-visible,.col:focus-visible{outline:3px solid var(--nap);outline-offset:2px}
-.ghost{background:var(--card);color:var(--ink)}
+.ghost{background:var(--card);color:var(--gink)}
 .hero{position:relative;border-radius:24px;background:var(--sky);color:#f4f1ff;padding:22px 20px 18px;overflow:hidden}
 .hero.day{background:linear-gradient(165deg,#ffe9b5,#ffcf86);color:#3a2a08}
 .hero.nap{background:linear-gradient(165deg,#d6ecff,#9fd0ff);color:#0e2a44}
@@ -76,7 +76,7 @@ button.pl:active{transform:scale(.99)}
 .plan .add{min-height:36px;padding:0 10px;font-size:13px;background:var(--card);color:var(--night)}
 .seg{display:inline-flex;background:var(--card);border-radius:12px;padding:3px;gap:3px}
 .seg button{min-height:36px;color:var(--mut)}
-.seg button[aria-pressed=true]{background:var(--night);color:#fff}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .kpi{background:var(--card);border-radius:16px;padding:12px 14px}
 #kpis .kpi:nth-child(1){background:var(--nightbg)}#kpis .kpi:nth-child(2){background:var(--napbg)}#kpis .kpi:nth-child(3){background:var(--corbg)}#kpis .kpi:nth-child(4){background:var(--bedbg)}#kpis .kpi:nth-child(5){background:var(--sunbg)}
@@ -105,7 +105,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify
 nav.bottom div{display:flex;width:100%;max-width:520px}
 nav.bottom button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:13px;color:var(--mut);min-height:56px}
 nav.bottom svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav.bottom button[aria-current=page]{color:var(--night)}
+nav.bottom button[aria-current=page]{color:var(--green)}
 .ov{position:fixed;inset:0;background:rgba(10,8,25,.55);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .ov.on{display:flex}#ovWheel{z-index:11}
 .dlg{background:var(--bg);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
@@ -468,7 +468,7 @@ function renderHero(){
   $('#mode').textContent=modeT;$('#big').textContent=big;$('#info').textContent=info;$('#tips').innerHTML=tips;
   const verb={start:'eingeschlafen',end:'aufgewacht',wake:'wach geworden',resleep:'eingeschlafen'}[pri];
   let h='<button class="pri" data-a="'+pri+'">'+LABEL[pri]+'</button>'+
-    '<div class="quick"><span>Schon '+verb+'?</span><button data-q="5" data-qa="'+pri+'">vor 5 Min</button><button data-q="15" data-qa="'+pri+'">vor 15 Min</button><button data-q="30" data-qa="'+pri+'">vor 30 Min</button><button data-q="wheel" data-qa="'+pri+'">Uhrzeit …</button></div>';
+    '<div class="quick"><span>Schon '+verb+'?</span><button data-q="5" data-qa="'+pri+'">vor 5 Min</button><button data-q="15" data-qa="'+pri+'">vor 15 Min</button><button data-q="30" data-qa="'+pri+'">vor 30 Min</button><button data-q="wheel" data-qa="'+pri+'">Uhrzeit</button></div>';
   if(sec)h+='<button class="sec" data-a="'+sec+'">'+(m==='night'?'Morgens aufgestanden':'Aufgestanden (Morgen)')+'</button>';
   if(lastAct&&now-lastAct.when<120000&&byId(lastAct.id))h+='<div class="confirm"><span>✓ '+LABEL[lastAct.a]+' um '+fT(lastAct.t)+'</span><button data-fix>Zeit ändern</button></div>';
   $('#actions').innerHTML=h;
