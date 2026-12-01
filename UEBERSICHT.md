@@ -32,6 +32,7 @@ Kostenlos. GitHub Pages braucht bei einem kostenlosen Konto ein **öffentliches*
 - 01.12.2026: Farbige, antippbare Karten zum Ändern, automatische Nachtansicht ab 19 Uhr, Tagesereignisse im Abend-Resümee (fließen in die Auswertung ein)
 - 01.12.2026: Knopf „Uhrzeit“ ohne Punkte
 - 01.12.2026: Eigene Karte „Letzte Nacht“ mit Mond und Bewertungsfarbe (grün/lila/rosa)
+- 01.12.2026: Richtwerte wachsen mit Ellis Alter (Geburtsdatum 13.11.2025, 10 Monate bis 3 Jahre); Beschriftung im Wochen-Zeitstrahl repariert
 
 ## Nächste Schritte
 - GitHub Pages einschalten (Settings → Pages → Branch `main`, Ordner `/ (root)`) und auf dem Handy installieren

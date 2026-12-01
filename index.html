@@ -90,12 +90,13 @@ button.pl:active{transform:scale(.99)}
 #kpis .kpi:nth-child(1){background:var(--nightbg)}#kpis .kpi:nth-child(2){background:var(--napbg)}#kpis .kpi:nth-child(3){background:var(--corbg)}#kpis .kpi:nth-child(4){background:var(--bedbg)}#kpis .kpi:nth-child(5){background:var(--sunbg)}
 .kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap}.kpi span{font-size:13px;color:var(--mut)}
 .tl{display:grid;gap:7px}
-.row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
-.bar{position:relative;height:22px;background:var(--card);border-radius:7px;overflow:hidden}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;font-size:12px;line-height:1.15}
+.row .lab{white-space:nowrap}.row .lab b{display:block;font-size:13px}
+.bar{position:relative;height:28px;background:var(--card);border-radius:7px;overflow:hidden}
 .bar i{position:absolute;top:0;bottom:0;border-radius:4px}
 .bar i.n{background:var(--night)}.bar i.p{background:var(--nap)}.bar i.x{background:var(--wake);top:3px;bottom:3px}
-.axis{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;font-size:12px;color:var(--mut)}
-.axis div{position:relative;height:16px}.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axis{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;font-size:12px;color:var(--mut)}
+.axis div{position:relative;height:16px}.axis div span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -169,7 +170,7 @@ textarea:focus-visible{outline:3px solid var(--nap);outline-offset:2px}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:12;max-width:90vw}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:no-preference){.twinkle{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.3}}.dlg{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
-@media(max-width:420px){.pl{grid-template-columns:36px 50px minmax(0,1fr) auto;gap:8px;padding:10px}.pl .ic{width:36px;height:36px}.pl .t{font-size:18px}.pl .go span{display:none}.row,.axis{grid-template-columns:50px minmax(0,1fr)}}
+@media(max-width:420px){.pl{grid-template-columns:36px 50px minmax(0,1fr) auto;gap:8px;padding:10px}.pl .ic{width:36px;height:36px}.pl .t{font-size:18px}.pl .go span{display:none}.row,.axis{grid-template-columns:40px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -258,8 +259,16 @@ textarea:focus-visible{outline:3px solid var(--nap);outline-offset:2px}
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const MIN=60000,H=3600000,ROW=40;
 const BIRTH=new Date(2025,10,13);
-const WW={2:[[150,195],[180,225],[210,270]],1:[[270,330],[270,330]]};
-const NAPDUR={2:[30,75],1:[120]},NAPMAX={2:[45,90],1:[150]},LATEST={2:[15,0],1:[15,30]};
+/* Richtwerte nach Alter (Wachfenster in Minuten, Schläfchenlänge, spätestes Ende) */
+const AGES=[
+ {to:12,label:'10–12 Monate',def:2,ww:{2:[[150,180],[165,210],[195,240]],1:[[240,300],[240,300]]},dur:{2:[45,75],1:[120]},max:{2:[60,90],1:[150]},lt:{2:[15,30],1:[15,30]}},
+ {to:15,label:'12–15 Monate',def:2,ww:{2:[[150,195],[180,225],[210,270]],1:[[270,330],[270,330]]},dur:{2:[30,75],1:[120]},max:{2:[45,90],1:[150]},lt:{2:[15,0],1:[15,30]}},
+ {to:18,label:'15–18 Monate',def:1,ww:{2:[[180,210],[210,240],[240,270]],1:[[300,330],[270,330]]},dur:{2:[30,60],1:[120]},max:{2:[40,75],1:[150]},lt:{2:[15,0],1:[15,30]}},
+ {to:24,label:'18–24 Monate',def:1,ww:{1:[[300,360],[300,360]]},dur:{1:[120]},max:{1:[150]},lt:{1:[15,30]}},
+ {to:999,label:'ab 2 Jahren',def:1,ww:{1:[[330,390],[330,390]]},dur:{1:[90]},max:{1:[120]},lt:{1:[15,0]}}];
+let WW,NAPDUR,NAPMAX,LATEST,AGEBAND;
+function applyAge(){const m=ageMonths();AGEBAND=AGES.find(a=>m<a.to);WW=AGEBAND.ww;NAPDUR=AGEBAND.dur;NAPMAX=AGEBAND.max;LATEST=AGEBAND.lt;
+  if(!settings.manual||!WW[settings.naps])settings.naps=WW[settings.naps]&&settings.manual?settings.naps:AGEBAND.def}
 const KEY='elli-schlaf-v1';
 let sleeps=[],settings={naps:2},lastAct=null,draft=null,wheelCb=null,resState=null;
 
@@ -401,7 +410,7 @@ function ageText(){const n=new Date();let m=(n.getFullYear()-BIRTH.getFullYear()
 
 /* ---------- Speicher (nur auf diesem Gerät) ---------- */
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({sleeps,settings}))}catch(e){toast('Speichern auf diesem Gerät nicht möglich.')}}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');sleeps=(d.sleeps||[]).filter(s=>s&&typeof s.start==='number');if(d.settings&&(d.settings.naps===1||d.settings.naps===2))settings={naps:d.settings.naps}}catch(e){}sleeps.sort((a,b)=>b.start-a.start)}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');sleeps=(d.sleeps||[]).filter(s=>s&&typeof s.start==='number');if(d.settings&&(d.settings.naps===1||d.settings.naps===2))settings={naps:d.settings.naps,manual:!!d.settings.manual}}catch(e){}sleeps.sort((a,b)=>b.start-a.start)}
 function save(){sleeps.sort((a,b)=>b.start-a.start);persist();renderAll()}
 const byId=id=>sleeps.find(s=>s.id===id);
 
@@ -505,7 +514,7 @@ function renderPlan(){
       return card({k:'nap',state:x.state,t:fT(x.start),w,badge:x.state==='next'?'als Nächstes':'',d:(x.late?'am besten jetzt hinlegen':'Fenster '+fT(x.start-15*MIN)+'–'+fT(x.start+15*MIN))+' · höchstens '+fDur(x.max*MIN),pi:idx})}
     return card({k:'bed',state:x.state,t:fT(x.start),w:'Bettzeit',badge:x.state==='next'?'als Nächstes':'',d:'Fenster '+fT(x.start-15*MIN)+'–'+fT(x.start+15*MIN)+' · Fläschchen vorher, wach ins Bett'})}).join('');
   $('#planTitle').textContent='Plan für heute';renderPlan.items=p.items;
-  $('#planNote').textContent=p.personal?'Die Zeiten passen sich an Ellis Einträge der letzten 14 Tage an.':'Die Zeiten richten sich nach Alterswerten. Nach etwa einer Woche Einträgen passen sie sich an Elli an.';
+  $('#planNote').textContent=(p.personal?'Die Zeiten passen sich an Ellis Einträge der letzten 14 Tage an':'Richtwerte für '+AGEBAND.label+' – nach etwa einer Woche Einträgen passen sie sich an Elli an')+'. Elli ist '+ageMonths()+' Monate alt; die Richtwerte wachsen automatisch mit.'+(k===2&&ageMonths()>=15?' Viele Kinder schaffen jetzt den Übergang zu einem Schläfchen.':'');
   $$('#napSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===k)));
 }
 
@@ -523,7 +532,7 @@ function renderWeek(){renderInsights();
   $('#axis').innerHTML=[['18',1/24],['0',7/24],['6',13/24],['12',19/24]].map(([l,p])=>'<span style="left:'+p*100+'%">'+l+' Uhr</span>').join('');
   $('#tl').innerHTML=rows.map(r=>{const lo=at(r.e,17,0),hi=lo+864e5,pos=(a,b)=>{a=clamp(a,lo,hi);b=clamp(b,lo,hi);return'left:'+((a-lo)/864e5*100).toFixed(2)+'%;width:'+Math.max(.6,(b-a)/864e5*100).toFixed(2)+'%'};
     let h='';sleeps.filter(s=>s.start<hi&&(s.end??Date.now())>lo).forEach(s=>{h+='<i class="'+(s.kind==='night'?'n':'p')+'" style="'+pos(s.start,s.end??Date.now())+'"></i>';(s.wakes||[]).forEach(w=>h+='<i class="x" style="'+pos(w.s,w.e??Date.now())+'"></i>')});
-    return'<div class="row"><span>'+fDay(r.e)+'</span><div class="bar">'+h+'</div></div>'}).join('');
+    const dd=new Date(r.e);return'<div class="row"><span class="lab"><b>'+dd.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')+'</b>'+dd.getDate()+'.'+(dd.getMonth()+1)+'.</span><div class="bar">'+h+'</div></div>'}).join('');
   const done=rows.filter(r=>r.N&&r.N.end),dayRows=rows.filter(r=>r.e<today&&r.naps.length);
   const k=[[done.length?fDur(avg(done.map(r=>net(r.N)))):'–','Ø Nachtschlaf (ohne Wachzeit)'],[dayRows.length?fDur(avg(dayRows.map(r=>r.naps.reduce((a,n)=>a+n.end-n.start,0)))):'–','Ø Tagschlaf'],
     [done.length?fDur(avg(done.map(r=>wakeSum(r.N)))):'–','Ø nachts wach'],[done.length?done.filter(r=>wakeSum(r.N)>=H).length+' von '+done.length:'–','unruhige Nächte (≥ 1 h wach)'],
@@ -547,7 +556,7 @@ function renderList(){
       '<span class="sub">'+fT(s.start)+' – '+(s.end?fT(s.end):'läuft')+' · '+fDur(net(s))+((s.wakes||[]).length?' · '+s.wakes.length+'× wach ('+fDur(wakeSum(s))+')':'')+'</span>'+((s.dayTags||[]).length?'<span class="noteline" style="font-style:normal">Tag: '+esc(s.dayTags.map(tagLabel).join(', '))+'</span>':'')+(s.note?'<span class="noteline">„'+esc(s.note)+'“</span>':'')+'</span><span class="go">'+IC.pen+'</span></button>'});
   $('#list').innerHTML=L.length?h:'<p class="note">Noch keine Einträge. Tippe auf „+ Nachtragen“ oder nutze den großen Knopf unter „Heute“.</p>';
 }
-function renderAll(){applyTheme();$('#age').textContent='· '+ageText();renderHero();renderPlan();renderWeek();renderList()}
+function renderAll(){applyAge();applyTheme();$('#age').textContent='· '+ageText();renderHero();renderPlan();renderWeek();renderList()}
 
 /* ---------- Aktionen ---------- */
 function act(a,t){
@@ -692,7 +701,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(D.edit!=null)openEdit(D.edit);
   else if(D.pi!=null){const now=Date.now();if(D.pi==='night'){openEdit(null,{kind:'night',start:at(now-864e5,18,30),end:Math.min(at(now,6,15),now)});return}
     const x=renderPlan.items[+D.pi],k=settings.naps,st=r5(Math.min(x.start,now-20*MIN));openEdit(null,{kind:'nap',start:st,end:Math.min(st+NAPDUR[k][x.i]*MIN,r5(now))})}
-  else if(D.n){const n=+D.n;if(n!==settings.naps){settings={naps:n};save()}}});
+  else if(D.n){const n=+D.n;if(!WW[n])return toast('Mit '+ageMonths()+' Monaten ist ein Schläfchen pro Tag üblich.');if(n!==settings.naps||!settings.manual){settings={naps:n,manual:true};save()}}});
 $$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const top=[...$$('.ov.on')].pop();if(top)top.classList.remove('on')}});
 window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));
