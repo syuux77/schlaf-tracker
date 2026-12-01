@@ -60,9 +60,14 @@ button:focus-visible,.col:focus-visible{outline:3px solid var(--nap);outline-off
 .tips{margin-top:12px;font-size:14px;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
 .plan{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .k-sun{--tint:var(--sunbg);--acc:var(--sun)}
-.k-r0{--tint:var(--nightbg);--acc:var(--night)}.k-r3{--tint:light-dark(#dcf5e9,#16372c);--acc:#2bb38a}.k-r2{--tint:var(--nightbg);--acc:var(--night)}.k-r1{--tint:light-dark(#ffe4ee,#4a2033);--acc:#e0618f}
-.pl .rl{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:14px;font-weight:700;color:color-mix(in srgb,var(--acc) 70%,var(--ink))}
-.pl .rl svg{width:20px;height:20px}.k-nap{--tint:var(--napbg);--acc:var(--nap)}.k-night{--tint:var(--nightbg);--acc:var(--night)}.k-bed{--tint:var(--bedbg);--acc:var(--bed)}
+.pl.nightcard{color:#f4f1ff;border:0;box-shadow:0 6px 18px rgba(34,28,74,.28);
+ background:radial-gradient(1.6px 1.6px at 14% 22%,#fff 60%,transparent 62%),radial-gradient(1.2px 1.2px at 38% 80%,#fff 60%,transparent 62%),radial-gradient(1.8px 1.8px at 62% 18%,#fff 60%,transparent 62%),radial-gradient(1.2px 1.2px at 78% 70%,#fff 60%,transparent 62%),radial-gradient(1.5px 1.5px at 92% 34%,#fff 60%,transparent 62%),radial-gradient(1px 1px at 50% 50%,#fff 60%,transparent 62%),linear-gradient(160deg,#221c4a,#3b2d82)}
+.pl.nightcard .ic{background:#fff4cf;color:#221c4a}
+.pl.nightcard .t{color:#ffe7a3}.pl.nightcard .d{color:rgba(244,241,255,.82)}
+.pl.nightcard .go{color:#fff}.pl.nightcard .go svg{background:rgba(255,255,255,.16)}
+.pl .rl{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;font-weight:800;border-radius:99px;padding:3px 10px 3px 4px;color:#fff;background:var(--rc)}
+.pl .rl svg{width:22px;height:22px;background:#fff;border-radius:50%}
+.rl.r1{--rc:#e0618f}.rl.r2{--rc:#e09a00}.rl.r3{--rc:#22a77f}.rl.r0{--rc:transparent;border:1.5px dashed rgba(255,255,255,.6);padding:3px 10px}.k-nap{--tint:var(--napbg);--acc:var(--nap)}.k-night{--tint:var(--nightbg);--acc:var(--night)}.k-bed{--tint:var(--bedbg);--acc:var(--bed)}
 .pl{display:grid;grid-template-columns:40px 58px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border-radius:18px;padding:10px 12px;background:var(--tint);font-weight:400;min-height:66px;border:2px solid transparent;color:var(--ink)}
 .pl .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff}
 .pl .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -490,8 +495,8 @@ function renderPlan(){
   $('#plan').innerHTML=p.items.map((x,idx)=>{
     if(x.type==='wake'){if(p.assumed)return card({k:'sun',state:'plan',t:fT(x.start),w:'Aufgewacht',d:'angenommen – Nacht noch nicht erfasst',pi:'night'});
       const N=x.night;if(!N)return card({k:'sun',state:'done',t:fT(x.start),w:'Aufgewacht',d:'erfasst'});
-      const nightCard=card({k:'r'+(N.rating||0),icon:'night',state:'done',t:fT(N.start),w:'Letzte Nacht',d:fT(N.start)+'–'+fT(N.end)+' · '+fDur(net(N))+' Schlaf'+((N.wakes||[]).length?' · '+N.wakes.length+'× wach':''),
-        r:N.rating?'<span class="rl">'+faceSVG(N.rating)+'Bewertung: '+RATE[N.rating].l+'</span>':'<span class="rl">Noch nicht bewertet – antippen</span>',edit:x.id});
+      const nightCard=card({k:'night',state:'done nightcard',t:fT(N.start),w:'Letzte Nacht',d:fT(N.start)+'–'+fT(N.end)+' · '+fDur(net(N))+' Schlaf'+((N.wakes||[]).length?' · '+N.wakes.length+'× wach':''),
+        r:N.rating?'<span class="rl r'+N.rating+'">'+faceSVG(N.rating)+'Bewertung: '+RATE[N.rating].l+'</span>':'<span class="rl r0">Jetzt bewerten</span>',edit:x.id});
       return nightCard+card({k:'sun',state:'done',t:fT(x.start),w:'Aufgewacht',d:'Start in den Tag',edit:x.id})}
     if(x.type==='nap'){const w=napName(x.i);
       if(x.skip)return card({k:'nap',state:'skip',t:fT(x.start),w,d:'ausgelassen – dafür eher früher ins Bett',pi:idx});
