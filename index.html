@@ -59,7 +59,10 @@ button:focus-visible,.col:focus-visible{outline:3px solid var(--nap);outline-off
 .confirm button{background:var(--night);color:#fff;min-height:38px;padding:0 12px;font-size:14px}
 .tips{margin-top:12px;font-size:14px;background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
 .plan{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.k-sun{--tint:var(--sunbg);--acc:var(--sun)}.k-nap{--tint:var(--napbg);--acc:var(--nap)}.k-night{--tint:var(--nightbg);--acc:var(--night)}.k-bed{--tint:var(--bedbg);--acc:var(--bed)}
+.k-sun{--tint:var(--sunbg);--acc:var(--sun)}
+.k-r0{--tint:var(--nightbg);--acc:var(--night)}.k-r3{--tint:light-dark(#dcf5e9,#16372c);--acc:#2bb38a}.k-r2{--tint:var(--nightbg);--acc:var(--night)}.k-r1{--tint:light-dark(#ffe4ee,#4a2033);--acc:#e0618f}
+.pl .rl{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:14px;font-weight:700;color:color-mix(in srgb,var(--acc) 70%,var(--ink))}
+.pl .rl svg{width:20px;height:20px}.k-nap{--tint:var(--napbg);--acc:var(--nap)}.k-night{--tint:var(--nightbg);--acc:var(--night)}.k-bed{--tint:var(--bedbg);--acc:var(--bed)}
 .pl{display:grid;grid-template-columns:40px 58px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border-radius:18px;padding:10px 12px;background:var(--tint);font-weight:400;min-height:66px;border:2px solid transparent;color:var(--ink)}
 .pl .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff}
 .pl .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -442,7 +445,7 @@ function isDark(){const h=new Date().getHours(),m=mode();return h>=19||h<6||m===
 function applyTheme(){const d=isDark();document.documentElement.dataset.theme=d?'dark':'light';const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=d?'#120f29':'#fbfaff'}
 function card(o){const tag=o.edit!=null||o.pi!=null?'button':'div',attr=o.edit!=null?' data-edit="'+esc(o.edit)+'"':o.pi!=null?' data-pi="'+o.pi+'"':'';
   const go=o.edit!=null?'<span class="go"><span>Ändern</span>'+IC.pen+'</span>':o.pi!=null?'<span class="go"><span>Nachtragen</span>'+IC.plus+'</span>':'<span></span>';
-  return'<li><'+tag+' class="pl k-'+o.k+' '+o.state+'"'+attr+'><span class="ic">'+IC[o.k]+'</span><span class="t">'+o.t+'</span><span><span class="w">'+o.w+(o.badge?'<span class="badge">'+o.badge+'</span>':'')+'</span><span class="d">'+o.d+'</span></span>'+go+'</'+tag+'></li>'}
+  return'<li><'+tag+' class="pl k-'+o.k+' '+o.state+'"'+attr+'><span class="ic">'+IC[o.icon||o.k]+'</span><span class="t">'+o.t+'</span><span><span class="w">'+o.w+(o.badge?'<span class="badge">'+o.badge+'</span>':'')+'</span><span class="d">'+o.d+'</span>'+(o.r||'')+'</span>'+go+'</'+tag+'></li>'}
 const ART={
  moon:'<circle cx="112" cy="58" r="34" fill="#fff4cf"/><circle cx="128" cy="46" r="30" fill="#221c4a"/>'+[[40,40,2.5],[70,22,1.8],[150,110,2],[90,96,1.6],[140,20,1.5]].map(([x,y,r],i)=>'<circle class="twinkle" style="animation-delay:'+i*.6+'s" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff"/>').join(''),
  sun:'<circle cx="118" cy="52" r="28" fill="#fff6d8"/><circle cx="118" cy="52" r="40" fill="#fff6d8" opacity=".35"/><circle cx="118" cy="52" r="54" fill="#fff6d8" opacity=".18"/>',
@@ -486,7 +489,10 @@ function renderPlan(){
   const p=buildPlan(now);
   $('#plan').innerHTML=p.items.map((x,idx)=>{
     if(x.type==='wake'){if(p.assumed)return card({k:'sun',state:'plan',t:fT(x.start),w:'Aufgewacht',d:'angenommen – Nacht noch nicht erfasst',pi:'night'});
-      const N=x.night;return card({k:'sun',state:'done',t:fT(x.start),w:'Aufgewacht'+(N&&N.rating?' <span class="face-s">'+faceSVG(N.rating)+'</span>':''),d:N?'Nacht '+fT(N.start)+'–'+fT(N.end)+' · '+fDur(net(N))+((N.wakes||[]).length?' · '+N.wakes.length+'× wach':'')+(N.rating?'':' · noch nicht bewertet'):'erfasst',edit:x.id})}
+      const N=x.night;if(!N)return card({k:'sun',state:'done',t:fT(x.start),w:'Aufgewacht',d:'erfasst'});
+      const nightCard=card({k:'r'+(N.rating||0),icon:'night',state:'done',t:fT(N.start),w:'Letzte Nacht',d:fT(N.start)+'–'+fT(N.end)+' · '+fDur(net(N))+' Schlaf'+((N.wakes||[]).length?' · '+N.wakes.length+'× wach':''),
+        r:N.rating?'<span class="rl">'+faceSVG(N.rating)+'Bewertung: '+RATE[N.rating].l+'</span>':'<span class="rl">Noch nicht bewertet – antippen</span>',edit:x.id});
+      return nightCard+card({k:'sun',state:'done',t:fT(x.start),w:'Aufgewacht',d:'Start in den Tag',edit:x.id})}
     if(x.type==='nap'){const w=napName(x.i);
       if(x.skip)return card({k:'nap',state:'skip',t:fT(x.start),w,d:'ausgelassen – dafür eher früher ins Bett',pi:idx});
       if(x.state==='done')return card({k:'nap',state:'done',t:fT(x.start),w,d:fT(x.start)+'–'+fT(x.end)+' · '+fDur(x.end-x.start),edit:x.id});
