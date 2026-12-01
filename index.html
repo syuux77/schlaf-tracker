@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ellis Schlaf-Tracker</title>
+<title>Schlaf-Tracker</title>
 <meta name="theme-color" content="#221c4a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Elli Schlaf">
+<meta name="apple-mobile-web-app-title" content="Schlaf">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -167,6 +167,12 @@ textarea:focus-visible{outline:3px solid var(--nap);outline-offset:2px}
 .ins .bad{border-left:4px solid var(--wake)}.ins .good{border-left:4px solid #2bb39a}
 .noteline{display:block;font-size:13px;color:var(--mut);font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62vw}
 .face-s{display:inline-block;width:20px;height:20px;vertical-align:-5px;margin-left:4px}
+.profiles{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;padding:2px}
+.profiles::-webkit-scrollbar{display:none}
+.profiles button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;background:var(--card);font-size:15px;display:flex;align-items:center;gap:6px}
+.profiles button[aria-pressed=true]{background:var(--night);color:#fff}
+.profiles .av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--nightbg);color:var(--night)}
+.profiles button[aria-pressed=true] .av{background:#fff;color:var(--night)}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:12;max-width:90vw}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:no-preference){.twinkle{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.3}}.dlg{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
@@ -175,7 +181,8 @@ textarea:focus-visible{outline:3px solid var(--nap);outline-offset:2px}
 </head>
 <body>
 <div class="wrap">
-  <h1>Ellis Schlaf <span class="sub" id="age"></span></h1>
+  <div class="profiles" id="profiles"></div>
+  <h1><span id="hName">Schlaf</span> <span class="sub" id="age"></span></h1>
 
   <section id="v-heute">
     <div class="hero" id="hero" aria-live="polite">
@@ -192,7 +199,7 @@ textarea:focus-visible{outline:3px solid var(--nap);outline-offset:2px}
     <p class="sub" id="planNote"></p>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px">
       <span style="display:flex;align-items:center;gap:10px"><span class="sub">Schläfchen pro Tag</span>
-      <span class="seg" id="napSeg"><button data-n="2">2</button><button data-n="1">1</button></span></span>
+      <span class="seg" id="napSeg"></span></span>
       <button class="ghost" id="resBtn">Resümee ansehen</button>
     </div>
   </section>
@@ -204,7 +211,7 @@ textarea:focus-visible{outline:3px solid var(--nap);outline-offset:2px}
     <div class="axis"><span></span><div id="axis"></div></div>
     <div class="tl" id="tl"></div>
     <div class="legend"><span><i style="background:var(--night)"></i>Nachtschlaf</span><span><i style="background:var(--nap)"></i>Schläfchen</span><span><i style="background:var(--wake)"></i>Nachts wach</span></div>
-    <div class="head"><h2>Eure Bewertungen – was hilft Elli?</h2></div>
+    <div class="head"><h2>Eure Bewertungen – <span class="nm"></span></h2></div>
     <div id="insights"></div>
     <div class="head"><h2>Was ist vor unruhigen Nächten anders?</h2></div>
     <div id="pattern"></div>
@@ -252,53 +259,71 @@ textarea:focus-visible{outline:3px solid var(--nap);outline-offset:2px}
   <div id="resBody"></div>
   <div class="acts"><button class="main" id="rOk">Alles klar</button><button class="ghost" id="rNext">Anderer Tipp</button></div>
 </div></div>
+<div class="ov" id="ovProf"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="pT">
+  <h2 id="pT">Neues Profil</h2>
+  <label class="sub" style="display:block;margin-top:12px">Name<input id="pName" maxlength="24" autocomplete="off" style="display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px"></label>
+  <label class="sub" style="display:block;margin-top:12px">Geburtsdatum<input id="pBirth" type="date" style="display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px"></label>
+  <div class="err" id="pErr" hidden></div>
+  <div class="acts"><button class="main" id="pSave">Speichern</button><button class="ghost" id="pCancel">Abbrechen</button><button class="ghost" id="pDel" style="color:#c2391b">Profil löschen</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const MIN=60000,H=3600000,ROW=40;
-const BIRTH=new Date(2025,10,13);
+let BIRTH=new Date(2025,10,13),NAME='Elli',GEN='Ellis',PID='elli';
+const PKEY='schlaf-profiles-v1',AKEY='schlaf-active-v1';
+let PROFILES=[{id:'elli',name:'Elli',birth:'2025-11-13',key:'elli-schlaf-v1'},{id:'olivia',name:'Olivia',birth:'2026-07-11',key:'schlaf-olivia-v1'}];
+const genOf=n=>/[sxzß]$/i.test(n)?n+'’':n+'s';
+const nm=t=>String(t).replace(/\{N\}/g,NAME).replace(/\{G\}/g,GEN);
 /* Richtwerte nach Alter (Wachfenster in Minuten, Schläfchenlänge, spätestes Ende) */
 const AGES=[
- {to:12,label:'10–12 Monate',def:2,ww:{2:[[150,180],[165,210],[195,240]],1:[[240,300],[240,300]]},dur:{2:[45,75],1:[120]},max:{2:[60,90],1:[150]},lt:{2:[15,30],1:[15,30]}},
- {to:15,label:'12–15 Monate',def:2,ww:{2:[[150,195],[180,225],[210,270]],1:[[270,330],[270,330]]},dur:{2:[30,75],1:[120]},max:{2:[45,90],1:[150]},lt:{2:[15,0],1:[15,30]}},
- {to:18,label:'15–18 Monate',def:1,ww:{2:[[180,210],[210,240],[240,270]],1:[[300,330],[270,330]]},dur:{2:[30,60],1:[120]},max:{2:[40,75],1:[150]},lt:{2:[15,0],1:[15,30]}},
- {to:24,label:'18–24 Monate',def:1,ww:{1:[[300,360],[300,360]]},dur:{1:[120]},max:{1:[150]},lt:{1:[15,30]}},
- {to:999,label:'ab 2 Jahren',def:1,ww:{1:[[330,390],[330,390]]},dur:{1:[90]},max:{1:[120]},lt:{1:[15,0]}}];
+ {to:4,label:'bis 4 Monate',def:4,cap:300,ww:{4:[[60,90],[75,105],[75,105],[75,105],[90,120]]},dur:{4:[45,60,45,30]},max:{4:[120,120,90,45]},lt:{4:[18,0]}},
+ {to:6,label:'4–6 Monate',def:3,cap:240,ww:{3:[[90,120],[105,135],[105,135],[120,150]]},dur:{3:[60,75,30]},max:{3:[120,120,45]},lt:{3:[17,30]}},
+ {to:8,label:'6–8 Monate',def:3,cap:210,ww:{3:[[120,150],[135,165],[135,165],[150,180]],2:[[135,165],[150,180],[180,210]]},dur:{3:[45,75,30],2:[60,90]},max:{3:[90,120,40],2:[90,120]},lt:{3:[17,15],2:[16,0]}},
+ {to:10,label:'8–10 Monate',def:2,cap:195,ww:{2:[[150,180],[165,195],[180,225]],3:[[135,150],[150,165],[150,165],[165,195]]},dur:{2:[60,75],3:[45,60,30]},max:{2:[90,90],3:[75,90,30]},lt:{2:[15,30],3:[17,0]}},
+ {to:12,cap:180,label:'10–12 Monate',def:2,ww:{2:[[150,180],[165,210],[195,240]],1:[[240,300],[240,300]]},dur:{2:[45,75],1:[120]},max:{2:[60,90],1:[150]},lt:{2:[15,30],1:[15,30]}},
+ {to:15,label:'12–15 Monate',def:2,cap:150,ww:{2:[[150,195],[180,225],[210,270]],1:[[270,330],[270,330]]},dur:{2:[30,75],1:[120]},max:{2:[45,90],1:[150]},lt:{2:[15,0],1:[15,30]}},
+ {to:18,label:'15–18 Monate',def:1,cap:150,ww:{2:[[180,210],[210,240],[240,270]],1:[[300,330],[270,330]]},dur:{2:[30,60],1:[120]},max:{2:[40,75],1:[150]},lt:{2:[15,0],1:[15,30]}},
+ {to:24,label:'18–24 Monate',def:1,cap:150,ww:{1:[[300,360],[300,360]]},dur:{1:[120]},max:{1:[150]},lt:{1:[15,30]}},
+ {to:999,label:'ab 2 Jahren',def:1,cap:120,ww:{1:[[330,390],[330,390]]},dur:{1:[90]},max:{1:[120]},lt:{1:[15,0]}}];
 let WW,NAPDUR,NAPMAX,LATEST,AGEBAND;
 function applyAge(){const m=ageMonths();AGEBAND=AGES.find(a=>m<a.to);WW=AGEBAND.ww;NAPDUR=AGEBAND.dur;NAPMAX=AGEBAND.max;LATEST=AGEBAND.lt;
   if(!settings.manual||!WW[settings.naps])settings.naps=WW[settings.naps]&&settings.manual?settings.naps:AGEBAND.def}
-const KEY='elli-schlaf-v1';
+let KEY='elli-schlaf-v1';
 let sleeps=[],settings={naps:2},lastAct=null,draft=null,wheelCb=null,resState=null;
 
 /* ---------- Tipps (recherchiert, in eigenen Worten) ---------- */
 const TIPS=[
  {w:'m',c:'restless',t:'Lange Wachphase? Heute nicht mit einem extra langen Mittagsschlaf nachholen.',d:'Zu viel Tagschlaf ist die häufigste Ursache für stundenlanges nächtliches Wachsein – der Schlafdruck reicht dann nicht für die ganze Nacht.',s:'Today’s Parent, The Bump'},
  {w:'m',c:'restless',t:'Aufstehzeit trotzdem einhalten.',d:'Auch nach einer schlechten Nacht morgens zur gewohnten Zeit wecken. Regelmäßigkeit ist das Wichtigste für gesunden Kinderschlaf.',s:'Apotheken Umschau'},
- {w:'m',c:'restless',t:'Hinsetzen aus dem Stand üben.',d:'Mit 12 Monaten ziehen sich viele Kinder nachts hoch und kommen nicht wieder runter. Übt tagsüber viel, dann bleibt sie nachts seltener „stecken“.',s:'Huckleberry'},
- {w:'m',c:'restless',t:'Unruhig und weinerlich? An die Zähne denken.',d:'Die ersten Backenzähne kommen meist zwischen dem 12. und 16. Monat. Fieber über einen Tag, Apathie oder Durchfall kommen aber meist nicht vom Zahnen – dann zum Kinderarzt.',s:'AOK'},
+ {w:'m',c:'restless',from:8,to:18,t:'Hinsetzen aus dem Stand üben.',d:'Mit 12 Monaten ziehen sich viele Kinder nachts hoch und kommen nicht wieder runter. Übt tagsüber viel, dann bleibt sie nachts seltener „stecken“.',s:'Huckleberry'},
+ {w:'m',c:'restless',from:10,to:20,t:'Unruhig und weinerlich? An die Zähne denken.',d:'Die ersten Backenzähne kommen meist zwischen dem 12. und 16. Monat. Fieber über einen Tag, Apathie oder Durchfall kommen aber meist nicht vom Zahnen – dann zum Kinderarzt.',s:'AOK'},
  {w:'m',c:'short',t:'Kurzes Aufwachen ist normal.',d:'Kinder werden beim Wechsel der Schlafphasen etwa alle zwei Stunden kurz wach und prüfen, ob alles noch so ist wie beim Einschlafen.',s:'dm glückskind'},
  {w:'m',c:'short',t:'Nicht sofort hochnehmen.',d:'Liegt sie kurz wach im Bett, erst einen Moment abwarten. Kein Licht, kein Handy – oft findet sie allein zurück in den Schlaf.',s:'gesundheit.gv.at'},
- {w:'m',c:'calm',t:'Ruhige Nacht – was war gestern anders?',d:'Tagschlaf, Bettzeit, Abendritual: Unter „Woche“ vergleicht der Tracker ruhige und unruhige Nächte. So findet ihr Ellis Muster.',s:''},
+ {w:'m',c:'calm',t:'Ruhige Nacht – was war gestern anders?',d:'Tagschlaf, Bettzeit, Abendritual: Unter „Woche“ vergleicht der Tracker ruhige und unruhige Nächte. So findet ihr {G} Muster.',s:''},
  {w:'m',c:'any',t:'Viel Bewegung am Tag.',d:'Ein geregelter Tagesablauf mit ausreichend körperlicher Aktivität ist die Grundlage für guten Schlaf in der Nacht.',s:'gesundheit.gv.at'},
- {w:'m',c:'any',t:'Mittagsschlaf nicht zu spät.',d:'Ist sie gegen 14 Uhr wieder wach, ist sie bis zum Abend wieder richtig müde.',s:'Weleda'},
+ {w:'m',c:'any',from:10,t:'Mittagsschlaf nicht zu spät.',d:'Ist sie gegen 14 Uhr wieder wach, ist sie bis zum Abend wieder richtig müde.',s:'Weleda'},
  {w:'m',c:'any',t:'Schläfchen nicht streichen, um die Nacht zu retten.',d:'Wer tagsüber zu wenig schläft, ist abends übermüdet – und schläft eher schlechter. Lieber die Länge begrenzen.',s:'Nationwide Children’s Hospital'},
- {w:'m',c:'any',t:'Ein oder zwei Schläfchen sind mit 12 Monaten normal.',d:'Verweigert sie mal eins, ist sie nicht gleich bereit für nur ein Schläfchen. Oft hilft es, die Wachzeit davor etwas zu verlängern.',s:'Huckleberry'},
- {w:'m',c:'any',t:'Wie viel Schlaf braucht Elli wirklich?',d:'Im Schnitt schlafen Einjährige rund 11,5 Stunden nachts und 2,5 Stunden am Tag – der Bedarf ist aber sehr verschieden. Eure Einträge zeigen Ellis echten Bedarf.',s:'t-online'},
- {w:'m',c:'any',t:'Anhänglich? Ein Kuscheltier darf mit ins Bett.',d:'Ab 12 Monaten ist ein kleines Kuscheltier im Bett unbedenklich. Es kann bei Trennungsangst helfen und nachts beruhigen.',s:'Romper, Nationwide Children’s Hospital'},
+ {w:'m',c:'any',from:11,to:17,t:'Ein oder zwei Schläfchen sind mit 12 Monaten normal.',d:'Verweigert sie mal eins, ist sie nicht gleich bereit für nur ein Schläfchen. Oft hilft es, die Wachzeit davor etwas zu verlängern.',s:'Huckleberry'},
+ {w:'m',c:'any',from:11,to:18,t:'Wie viel Schlaf braucht {N} wirklich?',d:'Im Schnitt schlafen Einjährige rund 11,5 Stunden nachts und 2,5 Stunden am Tag – der Bedarf ist aber sehr verschieden. Eure Einträge zeigen {G} echten Bedarf.',s:'t-online'},
+ {w:'m',c:'any',from:12,t:'Anhänglich? Ein Kuscheltier darf mit ins Bett.',d:'Ab 12 Monaten ist ein kleines Kuscheltier im Bett unbedenklich. Es kann bei Trennungsangst helfen und nachts beruhigen.',s:'Romper, Nationwide Children’s Hospital'},
  {w:'e',c:'lowday',t:'Wenig Tagschlaf heute – lieber etwas früher ins Bett.',d:'15–30 Minuten früher hinlegen, damit sie nicht übermüdet ist. Übermüdung führt eher zu unruhigen Nächten.',s:'Nationwide Children’s Hospital'},
  {w:'e',c:'highday',t:'Viel Tagschlaf heute – Bettzeit nicht vorziehen.',d:'Zu viel Tagschlaf und eine zu frühe Bettzeit sind die häufigsten Gründe für lange nächtliche Wachphasen.',s:'Today’s Parent'},
  {w:'e',c:'shortww',t:'Erst wenig Zeit seit dem letzten Schläfchen.',d:'Damit genug Schlafdruck da ist, lieber etwas später hinlegen oder das Ritual in Ruhe ausdehnen.',s:'dm glückskind'},
  {w:'e',c:'longww',t:'Langer Nachmittag – heute das Ritual zügig starten.',d:'Übermüdete Kinder kommen schwerer zur Ruhe. Gähnen, Augenreiben und Quengeln sind Zeichen fürs Bett.',s:'Healthline'},
  {w:'e',c:'any',t:'Jeden Abend das gleiche Ritual.',d:'Gleiche Schritte in gleicher Reihenfolge. In einer Studie schliefen Kinder mit festem Ritual schneller ein und wachten seltener und kürzer auf.',s:'Texas Health / Mindell'},
- {w:'e',c:'any',t:'Fläschchen vor dem Zähneputzen, nicht im Bett.',d:'Einschlafen mit der Flasche kann Karies fördern – und Elli braucht sie sonst auch nachts zum Weiterschlafen.',s:'MedlinePlus'},
+ {w:'e',c:'any',from:9,t:'Fläschchen vor dem Zähneputzen, nicht im Bett.',d:'Einschlafen mit der Flasche kann Karies fördern – und {N} braucht sie sonst auch nachts zum Weiterschlafen.',s:'MedlinePlus'},
  {w:'e',c:'any',t:'Müde, aber wach ins Bett.',d:'Wer im Arm einschläft und im Bett aufwacht, protestiert eher. Wer im Bett einschläft, findet nachts leichter allein zurück.',s:'Öko-Test'},
  {w:'e',c:'any',t:'Kühl schlafen: 16–18 Grad.',d:'Diese Raumtemperatur wird fürs Kinderzimmer nachts empfohlen. Lieber Schlafsack statt Heizung hoch.',s:'gesundheit.gv.at'},
  {w:'e',c:'any',t:'Nachts kein Programm.',d:'Spielen, Reden und Bildschirme machen erst richtig wach. Ruhig, dunkel und langweilig bleiben.',s:'t-online'},
  {w:'e',c:'any',t:'Licht dimmen, leiser werden.',d:'Gedämpftes Licht, leise Stimmen und Kuscheln im Abendritual helfen beim Runterkommen.',s:'Denver Health / HealthySteps'},
- {w:'e',c:'any',t:'Ritual 30–60 Minuten vor der Bettzeit beginnen.',d:'So weiß Elli, was kommt, und ihr habt ruhige Zeit zusammen – auch am Wochenende zur gleichen Uhrzeit.',s:'Head Start'},
- {w:'e',c:'any',t:'Ein Kuscheltier als „Beschützer“.',d:'Ein festes Kuscheltier, das jeden Abend dazugehört, gibt Sicherheit beim Einschlafen und nachts.',s:'Denver Health'},
+ {w:'e',c:'any',t:'Ritual 30–60 Minuten vor der Bettzeit beginnen.',d:'So weiß {N}, was kommt, und ihr habt ruhige Zeit zusammen – auch am Wochenende zur gleichen Uhrzeit.',s:'Head Start'},
+ {w:'e',c:'any',from:12,t:'Ein Kuscheltier als „Beschützer“.',d:'Ein festes Kuscheltier, das jeden Abend dazugehört, gibt Sicherheit beim Einschlafen und nachts.',s:'Denver Health'},
+ {w:'m',c:'any',to:9,t:'Nachts trinken ist in diesem Alter oft noch normal.',d:'Viele Babys brauchen in den ersten Monaten noch nachts eine Mahlzeit. Ruhig und im Dunkeln füttern, danach direkt zurück ins Bett.',s:'NHS'},
+ {w:'m',c:'any',to:9,t:'Tageslicht am Morgen.',d:'Helles Licht am Tag und Dunkelheit in der Nacht helfen Babys, ihren Tag-Nacht-Rhythmus zu finden.',s:'NHS'},
+ {w:'e',c:'any',to:9,t:'Babys dürfen beim Trinken einschlafen.',d:'In den ersten Monaten ist das normal. Ab und zu schläfrig, aber noch wach hinlegen übt das selbstständige Einschlafen.',s:'NHS'},
  {w:'e',c:'any',t:'Bei anhaltenden Problemen abklären lassen.',d:'Häufen sich sehr unruhige Nächte mit Weinen, Ohrenfassen oder Fieber, schaut am besten der Kinderarzt nach körperlichen Ursachen.',s:'Apotheken Umschau'}
 ];
 
@@ -307,7 +332,7 @@ const RATE={1:{l:'schlecht',c:'#ff7b5c',m:'M8 17.5q4-4 8 0'},2:{l:'mittel',c:'#e
 const faceSVG=r=>'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="'+RATE[r].c+'" opacity=".18"/><circle cx="12" cy="12" r="10" fill="none" stroke="'+RATE[r].c+'" stroke-width="2"/><circle cx="9" cy="10" r="1.3" fill="'+RATE[r].c+'"/><circle cx="15" cy="10" r="1.3" fill="'+RATE[r].c+'"/><path d="'+RATE[r].m+'" fill="none" stroke="'+RATE[r].c+'" stroke-width="2" stroke-linecap="round"/></svg>';
 function ageMonths(){const n=new Date();let m=(n.getFullYear()-BIRTH.getFullYear())*12+n.getMonth()-BIRTH.getMonth();if(n.getDate()<BIRTH.getDate())m--;return m}
 const TAGS=[
- {id:'zaehne',l:'Zähne drücken',from:6},{id:'krank',l:'Krank / erkältet',from:0},{id:'stehen',l:'Stehen / Laufen geübt',from:9,to:18},
+ {id:'zaehne',l:'Zähne drücken',from:6},{id:'krank',l:'Krank / erkältet',from:0},{id:'drehen',l:'Drehen / Robben geübt',from:3,to:10},{id:'stehen',l:'Stehen / Laufen geübt',from:9,to:18},
  {id:'trennung',l:'Sehr anhänglich',from:8},{id:'flasche_bett',l:'Mit Fläschchen eingeschlafen',from:0},{id:'flasche_nacht',l:'Fläschchen nachts',from:0},
  {id:'unterwegs',l:'Woanders geschlafen',from:0},{id:'warm',l:'Zimmer zu warm',from:0},{id:'traum',l:'Schlecht geträumt',from:18}];
 const DAYTAGS=[
@@ -320,10 +345,11 @@ const dayTagsNow=()=>{const m=ageMonths();return DAYTAGS.filter(t=>m>=t.from&&(t
 const tagsNow=()=>{const m=ageMonths();return TAGS.filter(t=>m>=t.from&&(t.to==null||m<t.to))};
 const KEYWORDS=[[/zahn|zähn|backenz/i,'zaehne'],[/fieber|schnupfen|husten|krank|erkält|ohr/i,'krank'],[/steh|lauf|hochgezogen/i,'stehen'],[/anhänglich|trenn|klammer/i,'trennung'],
  [/besuch|oma|opa|geburtstag|feier/i,'feier'],[/ausflug|trubel|aufgeregt|viel los/i,'vieltrubel'],[/quengel|weinerlich|knatschig|nörgel/i,'weinerlich'],[/arzt|u-?untersuchung/i,'arzt'],[/warm|heiß|schwitz/i,'warm'],[/kita|tagesmutter|eingewöhn/i,'kita'],[/impf/i,'impfung'],[/hotel|urlaub|unterwegs|woanders/i,'unterwegs']];
-const FACT={lowday:'wenig Tagschlaf (unter 1 h)',highday:'viel Tagschlaf (über 2½ h)',latebed:'späte Bettzeit (nach 19:15)',earlybed:'frühe Bettzeit (vor 18:15)',shortww:'kurze Wachzeit vor dem Schlafen (unter 3½ h)',longww:'lange Wachzeit vor dem Schlafen (über 5 h)'};
+const FACT={lowday:'wenig Tagschlaf für das Alter',highday:'viel Tagschlaf für das Alter',latebed:'späte Bettzeit (nach 19:15)',earlybed:'frühe Bettzeit (vor 18:15)',shortww:'kurze Wachzeit vor dem Schlafen (unter 3½ h)',longww:'lange Wachzeit vor dem Schlafen (über 5 h)'};
 const ADVICE={
  zaehne:'Bei starken Zahnschmerzen kann der Kinderarzt vorübergehend ein Schmerzmittel verschreiben. Kühle Beißringe am Abend helfen manchen Kindern.',
  krank:'Kranke Kinder schlafen schlechter – das gibt sich wieder. Bei Fieber über einen Tag oder Ohrenschmerzen zum Kinderarzt.',
+ drehen:'Neue Bewegungen werden nachts gern geübt. Tagsüber viel Zeit auf dem Boden zum Üben geben – das legt sich meist nach ein paar Wochen.',
  stehen:'Tagsüber viel Hinsetzen aus dem Stand üben. Nachts einmal sanft hinlegen und es nicht zum Spiel werden lassen.',
  trennung:'Ein festes Kuscheltier im Ritual und ein ruhiger, immer gleicher Abschied geben Sicherheit.',
  flasche_bett:'Fläschchen 20–30 Minuten vor dem Schlafen geben, dann Zähne putzen und müde, aber wach ins Bett.',
@@ -346,7 +372,7 @@ const ADVICE={
  sprechen:'Entwicklungssprünge machen den Kopf voll – ein ruhiges, gleiches Ritual hilft beim Abschalten.',
  traum:'Nach schlechten Träumen kurz trösten, im Bett lassen und beruhigend da sein.',
  lowday:'Tagschlaf nicht zu stark kürzen und an solchen Tagen etwa 15–30 Minuten früher ins Bett.',
- highday:'Tagschlaf begrenzen: 1. Schläfchen höchstens 45 Min, 2. Schläfchen bis spätestens 15 Uhr beenden.',
+ highday:'Tagschlaf begrenzen: Schläfchen nicht über die „höchstens“-Zeit im Plan hinaus und das letzte Schläfchen rechtzeitig beenden.',
  latebed:'Bettzeit wieder etwas vorziehen – richtet euch nach dem Bettzeit-Fenster im Tagesplan.',
  earlybed:'Nicht zu früh hinlegen – zu viel Zeit im Bett führt oft zu langen Wachphasen. Bettzeit etwas nach hinten schieben.',
  shortww:'Zwischen letztem Schläfchen und Bett mehr Zeit lassen: etwa 4 bis 4½ Stunden.',
@@ -355,7 +381,7 @@ const tagLabel=id=>(TAGS.find(t=>t.id===id)||DAYTAGS.find(t=>t.id===id)||{}).l||
 function factorsOf(N){const f=new Set([...(N.tags||[]),...(N.dayTags||[])]);const txt=(N.note||'')+' '+(N.dayNote||'');KEYWORDS.forEach(([re,id])=>{if(re.test(txt))f.add(id)});
   const e=new Date(N.start);if(e.getHours()<12)e.setDate(e.getDate()-1);const d0=dayStart(e.getTime());
   const naps=sleeps.filter(s=>s.kind==='nap'&&s.end&&s.start>=d0&&s.start<N.start),day=naps.reduce((a,s)=>a+s.end-s.start,0);
-  if(naps.length||sleeps.some(s=>s.kind==='night'&&s.end&&s.end>=d0&&s.end<N.start)){if(day<60*MIN)f.add('lowday');if(day>150*MIN)f.add('highday')}
+  if(naps.length||sleeps.some(s=>s.kind==='night'&&s.end&&s.end>=d0&&s.end<N.start)){if(day<AGEBAND.cap*.4*MIN)f.add('lowday');if(day>AGEBAND.cap*MIN)f.add('highday')}
   const bm=bedMin(N.start);if(bm>19*60+15)f.add('latebed');if(bm<18*60+15)f.add('earlybed');
   if(naps.length){const ww=N.start-Math.max(...naps.map(s=>s.end));if(ww<210*MIN)f.add('shortww');if(ww>300*MIN)f.add('longww')}
   return f}
@@ -366,14 +392,14 @@ function analyze(){const since=Date.now()-60*864e5,rated=sleeps.filter(s=>s.kind
   return{ready:true,n:rated.length,rated,bad:out.filter(x=>x.d>=.5).sort((a,b)=>b.d-a.d),good:out.filter(x=>x.d<=-.5).sort((a,b)=>a.d-b.d)}}
 const f1=v=>v.toFixed(1).replace('.',',');
 function personalTip(N){const f=factorsOf(N),A=analyze();
-  if(A.ready){const hit=A.bad.find(x=>f.has(x.id));if(hit)return{t:'Bei Elli bisher oft schlechter: '+tagLabel(hit.id),d:'Nach solchen Tagen lag eure Bewertung im Schnitt bei '+f1(hit.aw)+' statt '+f1(hit.ao)+' (von 3). '+ADVICE[hit.id]}}
+  if(A.ready){const hit=A.bad.find(x=>f.has(x.id));if(hit)return{t:'Bei '+NAME+' bisher oft schlechter: '+tagLabel(hit.id),d:'Nach solchen Tagen lag eure Bewertung im Schnitt bei '+f1(hit.aw)+' statt '+f1(hit.ao)+' (von 3). '+ADVICE[hit.id]}}
   const tag=[...f].find(id=>ADVICE[id]&&!(id in FACT)&&id!=='ruhig'&&id!=='draussen');
   if(tag)return{t:'Zu „'+tagLabel(tag)+'“',d:ADVICE[tag]};
   if(N.rating===1){const c=[...f].find(id=>id in FACT);if(c)return{t:'Mögliche Ursache: '+tagLabel(c),d:ADVICE[c]}}
   if(f.has('draussen'))return{t:'Viel draußen gewesen',d:ADVICE.draussen};
   return null}
 function dayHTML(o){
-  return'<div class="rate"><h3>Was war heute los?</h3><p class="sub" style="margin:-4px 0 0">Antippen, was auf Elli zutraf – das fließt in die Auswertung der Nacht ein.</p>'+
+  return'<div class="rate"><h3>Was war heute los?</h3><p class="sub" style="margin:-4px 0 0">Antippen, was auf '+NAME+' zutraf – das fließt in die Auswertung der Nacht ein.</p>'+
   '<div class="tags">'+dayTagsNow().map(t=>'<button data-dtag="'+t.id+'" aria-pressed="'+((o.dayTags||[]).includes(t.id))+'">'+esc(t.l)+'</button>').join('')+'</div>'+
   '<textarea maxlength="300" data-daynote placeholder="Was habt ihr gemacht? z. B. Spielplatz am Vormittag, Oma zu Besuch …" aria-label="Notiz zum Tag">'+esc(o.dayNote||'')+'</textarea></div>'}
 function rateHTML(o){
@@ -410,7 +436,7 @@ function ageText(){const n=new Date();let m=(n.getFullYear()-BIRTH.getFullYear()
 
 /* ---------- Speicher (nur auf diesem Gerät) ---------- */
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({sleeps,settings}))}catch(e){toast('Speichern auf diesem Gerät nicht möglich.')}}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');sleeps=(d.sleeps||[]).filter(s=>s&&typeof s.start==='number');if(d.settings&&(d.settings.naps===1||d.settings.naps===2))settings={naps:d.settings.naps,manual:!!d.settings.manual}}catch(e){}sleeps.sort((a,b)=>b.start-a.start)}
+function load(){sleeps=[];try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');sleeps=(d.sleeps||[]).filter(s=>s&&typeof s.start==='number');settings={naps:2,manual:false};if(d.settings&&[1,2,3,4].includes(d.settings.naps))settings={naps:d.settings.naps,manual:!!d.settings.manual}}catch(e){}sleeps.sort((a,b)=>b.start-a.start)}
 function save(){sleeps.sort((a,b)=>b.start-a.start);persist();renderAll()}
 const byId=id=>sleeps.find(s=>s.id===id);
 
@@ -433,7 +459,7 @@ function buildPlan(now){
   const items=[{type:'wake',state:'done',start,id:mN&&mN.id,night:mN}];let t=start,day=0;
   for(let i=0;i<k;i++){const n=naps[i];
     if(n&&n.end){items.push({type:'nap',i,state:'done',start:n.start,end:n.end,id:n.id});day+=n.end-n.start;t=n.end}
-    else if(n){const wb=Math.min(n.start+NAPMAX[k][i]*MIN,lt,n.start+Math.max(20*MIN,150*MIN-day));items.push({type:'nap',i,state:'now',start:n.start,wakeBy:wb,id:n.id});t=wb}
+    else if(n){const wb=Math.min(n.start+NAPMAX[k][i]*MIN,lt,n.start+Math.max(20*MIN,AGEBAND.cap*MIN-day));items.push({type:'nap',i,state:'now',start:n.start,wakeBy:wb,id:n.id});t=wb}
     else{let s=t+centers[i].c*MIN,late=false;
       if(s+15*MIN<now||lt-s<20*MIN){if(s+15*MIN<now&&now<lt-20*MIN){s=now;late=true}else{items.push({type:'nap',i,state:'done',skip:true,start:s});continue}}
       items.push({type:'nap',i,state:'plan',start:s,late,max:Math.min(NAPMAX[k][i],(lt-s)/MIN)});t=s+Math.min(NAPDUR[k][i],(lt-s)/MIN)*MIN}}
@@ -472,7 +498,7 @@ function renderHero(){
   $('#art').innerHTML=m==='awake'&&!dk?ART.sun:m==='nap'?ART.cloud:ART.moon;
   let modeT,big,info='',pri,sec=null,tips='';
   if(m==='awake'){const le=lastEnd(),p=buildPlan(now),nx=p.items.find(x=>x.state==='next'||x.state==='now');
-    modeT='Elli ist wach';big=le?fDur(now-le):'–';
+    modeT=NAME+' ist wach';big=le?fDur(now-le):'–';
     info=le?'seit '+fT(le):'Tippe auf „Eingeschlafen“, sobald sie schläft.';
     if(nx&&le)info+=' · '+(nx.type==='bed'?'Bettzeit':'Schläfchen')+' ideal '+(nx.late||nx.start<=now?'jetzt':'um '+fT(nx.start));
     pri='start';}
@@ -480,7 +506,7 @@ function renderHero(){
     modeT='Schläfchen läuft';big=fDur(now-o.start);info='seit '+fT(o.start)+(cur?' · spätestens wecken '+fT(cur.wakeBy):'');pri='end';}
   else if(m==='night'){const w=o.wakes||[],lim=Math.min(o.start+11.5*H,at(o.start+12*H,7,0));
     modeT='Nachtschlaf';big=fDur(net(o));info='seit '+fT(o.start)+(w.length?' · '+w.length+'× wach':'')+' · spätestens wecken '+fT(lim);pri='wake';sec='end';}
-  else{const w=o.wakes[o.wakes.length-1];modeT='Elli ist nachts wach';big=fDur(now-w.s);info='seit '+fT(w.s);pri='resleep';sec='end';
+  else{const w=o.wakes[o.wakes.length-1];modeT=NAME+' ist nachts wach';big=fDur(now-w.s);info='seit '+fT(w.s);pri='resleep';sec='end';
     tips='<div class="tips">Dunkel, leise und langweilig halten · nicht spielen, kein helles Licht · immer wieder sanft hinlegen.</div>'}
   $('#mode').textContent=modeT;$('#big').textContent=big;$('#info').textContent=info;$('#tips').innerHTML=tips;
   const verb={start:'eingeschlafen',end:'aufgewacht',wake:'wach geworden',resleep:'eingeschlafen'}[pri];
@@ -491,15 +517,15 @@ function renderHero(){
   $('#actions').innerHTML=h;
 }
 function renderPlan(){
-  const now=Date.now(),m=mode(),k=settings.naps,napName=i=>k===2?(i===0?'1. Schläfchen':'2. Schläfchen'):'Mittagsschlaf';
+  const now=Date.now(),m=mode(),k=settings.naps,napName=i=>k>=2?(i+1)+'. Schläfchen':'Mittagsschlaf';
   if(m==='night'||m==='nightwake'){
     const o=openSleep(),t3=at(o.start,3,0),mN=sleeps.filter(s=>s.kind==='night'&&s.end&&s.end>=t3&&s.end<o.start).sort((a,b)=>b.end-a.end)[0];
     const naps=sleeps.filter(s=>s.kind==='nap'&&s.end&&s.start>=(mN?mN.end:t3)&&s.start<o.start).sort((a,b)=>a.start-b.start);let h='';
     if(mN)h+=card({k:'sun',state:'done',t:fT(mN.end),w:'Aufgewacht',d:'Nacht davor '+fT(mN.start)+'–'+fT(mN.end)+' · '+fDur(net(mN)),edit:mN.id});
-    naps.forEach((n,i)=>h+=card({k:'nap',state:'done',t:fT(n.start),w:i<2?napName(i):'Schläfchen',d:fT(n.start)+'–'+fT(n.end)+' · '+fDur(n.end-n.start),edit:n.id}));
+    naps.forEach((n,i)=>h+=card({k:'nap',state:'done',t:fT(n.start),w:i<k?napName(i):'Schläfchen',d:fT(n.start)+'–'+fT(n.end)+' · '+fDur(n.end-n.start),edit:n.id}));
     const w=o.wakes||[];h+=card({k:'night',state:'now',t:fT(o.start),w:'Nachtschlaf',d:'läuft'+(w.length?' · '+w.length+'× wach ('+fDur(wakeSum(o))+')':'')+' · ideal aufstehen 6:00–6:30',edit:o.id});
     $('#planTitle').textContent='Heute im Überblick';$('#plan').innerHTML=h;$('#planNote').textContent='';renderPlan.items=[];
-    $$('#napSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===k)));return}
+    renderSeg();return}
   const p=buildPlan(now);
   $('#plan').innerHTML=p.items.map((x,idx)=>{
     if(x.type==='wake'){if(p.assumed)return card({k:'sun',state:'plan',t:fT(x.start),w:'Aufgewacht',d:'angenommen – Nacht noch nicht erfasst',pi:'night'});
@@ -514,13 +540,14 @@ function renderPlan(){
       return card({k:'nap',state:x.state,t:fT(x.start),w,badge:x.state==='next'?'als Nächstes':'',d:(x.late?'am besten jetzt hinlegen':'Fenster '+fT(x.start-15*MIN)+'–'+fT(x.start+15*MIN))+' · höchstens '+fDur(x.max*MIN),pi:idx})}
     return card({k:'bed',state:x.state,t:fT(x.start),w:'Bettzeit',badge:x.state==='next'?'als Nächstes':'',d:'Fenster '+fT(x.start-15*MIN)+'–'+fT(x.start+15*MIN)+' · Fläschchen vorher, wach ins Bett'})}).join('');
   $('#planTitle').textContent='Plan für heute';renderPlan.items=p.items;
-  $('#planNote').textContent=(p.personal?'Die Zeiten passen sich an Ellis Einträge der letzten 14 Tage an':'Richtwerte für '+AGEBAND.label+' – nach etwa einer Woche Einträgen passen sie sich an Elli an')+'. Elli ist '+ageMonths()+' Monate alt; die Richtwerte wachsen automatisch mit.'+(k===2&&ageMonths()>=15?' Viele Kinder schaffen jetzt den Übergang zu einem Schläfchen.':'');
-  $$('#napSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===k)));
+  $('#planNote').textContent=(p.personal?'Die Zeiten passen sich an '+GEN+' Einträge der letzten 14 Tage an':'Richtwerte für '+AGEBAND.label+' – nach etwa einer Woche Einträgen passen sie sich an '+NAME+' an')+'. '+NAME+' ist '+ageMonths()+' Monate alt; die Richtwerte wachsen automatisch mit.'+(k===2&&ageMonths()>=15?' Viele Kinder schaffen jetzt den Übergang zu einem Schläfchen.':'');
+  renderSeg();
 }
+function renderSeg(){$('#napSeg').innerHTML=Object.keys(WW).map(Number).sort((a,b)=>b-a).map(n=>'<button data-n="'+n+'" aria-pressed="'+(n===settings.naps)+'">'+n+'</button>').join('')}
 
 /* ---------- Woche ---------- */
 function renderInsights(){const A=analyze(),el=$('#insights');
-  if(!A.ready){el.innerHTML='<div class="note">Tippt abends im Resümee an, was am Tag los war, und bewertet morgens die Nacht (gut, mittel, schlecht). Ab 5 bewerteten Nächten zeigt die App hier, was bei Elli zu guten oder schlechten Nächten führt. Bisher bewertet: '+A.n+' von 5.</div>';return}
+  if(!A.ready){el.innerHTML='<div class="note">Tippt abends im Resümee an, was am Tag los war, und bewertet morgens die Nacht (gut, mittel, schlecht). Ab 5 bewerteten Nächten zeigt die App hier, was bei '+NAME+' zu guten oder schlechten Nächten führt. Bisher bewertet: '+A.n+' von 5.</div>';return}
   const good=A.rated.filter(s=>s.rating===3).length;
   let h='<div class="kpis" style="margin-bottom:10px"><div class="kpi"><b>'+good+' von '+A.n+'</b><span>Nächte als gut bewertet (60 Tage)</span></div><div class="kpi"><b>'+f1(avg(A.rated.map(s=>s.rating)))+'</b><span>Ø Bewertung (1 = schlecht, 3 = gut)</span></div></div><div class="ins">';
   A.bad.slice(0,3).forEach(x=>h+='<div class="card bad"><b>Schlechter nach: '+esc(tagLabel(x.id))+'</b><p>Ø '+f1(x.aw)+' statt '+f1(x.ao)+' · '+x.n+' Nächte</p><p><strong>Tipp:</strong> '+esc(ADVICE[x.id]||'')+'</p></div>');
@@ -649,8 +676,8 @@ $('#eCancel').onclick=()=>$('#ovEdit').classList.remove('on');
 $('#eDel').onclick=()=>{const b=$('#eDel');if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Wirklich löschen?';return}sleeps=sleeps.filter(s=>s.id!==draft.id);$('#ovEdit').classList.remove('on');save();toast('Gelöscht')};
 
 /* ---------- Resümee ---------- */
-function pickTip(w,conds,shift){
-  let pool=TIPS.filter(t=>t.w===w&&conds.includes(t.c));const any=TIPS.filter(t=>t.w===w&&t.c==='any');
+function pickTip(w,conds,shift){const m=ageMonths(),okA=t=>(t.from==null||m>=t.from)&&(t.to==null||m<t.to);
+  let pool=TIPS.filter(t=>t.w===w&&conds.includes(t.c)&&okA(t));const any=TIPS.filter(t=>t.w===w&&t.c==='any'&&okA(t));
   const dayN=Math.floor(dayStart(Date.now())/864e5)+(w==='e'?3:0);
   if(pool.length&&shift===0)return pool[dayN%pool.length];
   const list=pool.concat(any);return list[(dayN+shift)%list.length]}
@@ -665,14 +692,14 @@ function showRes(type,night,shift=0){
       '<div class="stats"><div><b>'+fT(N.start)+'</b><span>eingeschlafen</span></div><div><b>'+fT(N.end)+'</b><span>aufgewacht</span></div><div><b>'+fDur(net(N))+'</b><span>geschlafen</span></div><div><b>'+(n?n+'× · '+fDur(ws):'gar nicht')+'</b><span>nachts wach</span></div></div></div>';}
   else{const mw=morningWake(now)||at(now,6,15),naps=sleeps.filter(s=>s.kind==='nap'&&s.end&&s.start>=mw),day=naps.reduce((a,s)=>a+s.end-s.start,0),
       o=openSleep(),bed=o&&o.kind==='night'?o.start:now,ln=naps.length?Math.max(...naps.map(s=>s.end)):mw,ww=bed-ln;
-    conds=[];if(day<60*MIN)conds.push('lowday');if(day>150*MIN)conds.push('highday');if(ww<210*MIN)conds.push('shortww');if(ww>300*MIN)conds.push('longww');
+    conds=[];if(day<AGEBAND.cap*.4*MIN)conds.push('lowday');if(day>AGEBAND.cap*MIN)conds.push('highday');if(ww<210*MIN)conds.push('shortww');if(ww>300*MIN)conds.push('longww');
     if(!night)night=o&&o.kind==='night'?o:sleeps.find(s=>s.kind==='night');
-    html='<div class="res-top"><span class="sub" style="color:inherit;opacity:.8">Resümee des Tages</span><h2 id="rT">Gute Nacht, Elli</h2>'+
+    html='<div class="res-top"><span class="sub" style="color:inherit;opacity:.8">Resümee des Tages</span><h2 id="rT">Gute Nacht, '+esc(NAME)+'</h2>'+
       '<div class="stats"><div><b>'+fT(bed)+'</b><span>eingeschlafen</span></div><div><b>'+fDur(day)+'</b><span>Tagschlaf ('+naps.length+'×)</span></div><div><b>'+fDur(ww)+'</b><span>wach vor dem Schlafen</span></div><div><b>'+fT(mw)+'</b><span>aufgewacht am Morgen</span></div></div></div>';}
   const tip=pickTip(type,conds,shift);
   if(type==='m'){night=night||sleeps.find(s=>s.kind==='night'&&s.end);html+=rateHTML(night)+'<div id="rPers"></div>'}
   else if(night)html+=dayHTML(night)+'<div id="rPers"></div>';
-  html+='<div class="tip" style="margin-top:12px"><b>'+esc(tip.t)+'</b>'+esc(tip.d)+(tip.s?'<small>Quelle: '+esc(tip.s)+'</small>':'')+'</div>';
+  html+='<div class="tip" style="margin-top:12px"><b>'+esc(nm(tip.t))+'</b>'+esc(nm(tip.d))+(tip.s?'<small>Quelle: '+esc(tip.s)+'</small>':'')+'</div>';
   resState={type,night,shift,conds};$('#resBody').innerHTML=html;renderPers();$('#ovRes').classList.add('on');
 }
 function renderPers(){const N=resState&&resState.night,box=$('#rPers');if(!N||!box)return;
@@ -685,7 +712,7 @@ $('#resBody').addEventListener('input',e=>{const N=resState&&resState.night;if(!
   clearTimeout(afterRate.h);afterRate.h=setTimeout(afterRate,600)});
 $('#rOk').onclick=()=>{if(resState&&resState.night){clearTimeout(afterRate.h);persist();renderAll()}$('#ovRes').classList.remove('on')};
 $('#rNext').onclick=()=>{if(!resState)return;resState.shift++;const t=pickTip(resState.type,resState.conds,resState.shift),el=$('#resBody .tip');
-  if(el)el.innerHTML='<b>'+esc(t.t)+'</b>'+esc(t.d)+(t.s?'<small>Quelle: '+esc(t.s)+'</small>':'')};
+  if(el)el.innerHTML='<b>'+esc(nm(t.t))+'</b>'+esc(nm(t.d))+(t.s?'<small>Quelle: '+esc(t.s)+'</small>':'')};
 $('#resBtn').onclick=()=>{const m=mode();showRes(m==='night'||m==='nightwake'?'e':'m')};
 
 /* ---------- Navigation & Klicks ---------- */
@@ -701,14 +728,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(D.edit!=null)openEdit(D.edit);
   else if(D.pi!=null){const now=Date.now();if(D.pi==='night'){openEdit(null,{kind:'night',start:at(now-864e5,18,30),end:Math.min(at(now,6,15),now)});return}
     const x=renderPlan.items[+D.pi],k=settings.naps,st=r5(Math.min(x.start,now-20*MIN));openEdit(null,{kind:'nap',start:st,end:Math.min(st+NAPDUR[k][x.i]*MIN,r5(now))})}
-  else if(D.n){const n=+D.n;if(!WW[n])return toast('Mit '+ageMonths()+' Monaten ist ein Schläfchen pro Tag üblich.');if(n!==settings.naps||!settings.manual){settings={naps:n,manual:true};save()}}});
+  else if(D.n){const n=+D.n;if(!WW[n])return;if(n!==settings.naps||!settings.manual){settings={naps:n,manual:true};save()}}});
 $$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on')}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const top=[...$$('.ov.on')].pop();if(top)top.classList.remove('on')}});
 window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));
 
 /* ---------- Sicherung ---------- */
-$('#expBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'elli-schlaf',version:1,exported:new Date().toISOString(),sleeps,settings},null,1)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);const d=new Date();a.download='elli-schlaf-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+$('#expBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'schlaf-tracker',version:1,profile:{name:NAME,birth:(PROFILES.find(x=>x.id===PID)||{}).birth},exported:new Date().toISOString(),sleeps,settings},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);const d=new Date();a.download=NAME.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-schlaf-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 $('#impFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());let n=0;
   (d.sleeps||[]).filter(s=>s&&typeof s.start==='number'&&(s.kind==='night'||s.kind==='nap')).forEach(s=>{const id=String(s.id||newId());
     if(!sleeps.some(x=>x.id===id||x.start===s.start)){sleeps.push({id,kind:s.kind,start:s.start,end:typeof s.end==='number'?s.end:null,wakes:Array.isArray(s.wakes)?s.wakes.filter(w=>w&&typeof w.s==='number'):[],
@@ -716,8 +743,28 @@ $('#impFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{cons
       ...(Array.isArray(s.dayTags)?{dayTags:s.dayTags.filter(t=>typeof t==='string').slice(0,20)}:{}),...(typeof s.dayNote==='string'&&s.dayNote?{dayNote:s.dayNote.slice(0,300)}:{})});n++}});
   save();toast(n+' Einträge übernommen')}catch(err){toast('Diese Datei ist keine gültige Sicherung.')}e.target.value=''};
 
+/* ---------- Profile ---------- */
+function saveProfiles(){try{localStorage.setItem(PKEY,JSON.stringify(PROFILES));localStorage.setItem(AKEY,PID)}catch(e){}}
+function loadProfiles(){try{const p=JSON.parse(localStorage.getItem(PKEY)||'null');if(Array.isArray(p)&&p.length)PROFILES=p.filter(x=>x&&x.id&&x.name&&/^\d{4}-\d{2}-\d{2}$/.test(x.birth)&&x.key);const a=localStorage.getItem(AKEY);if(a&&PROFILES.some(x=>x.id===a))PID=a}catch(e){}
+  if(!PROFILES.some(x=>x.id===PID))PID=PROFILES[0].id;saveProfiles()}
+function useProfile(id){const p=PROFILES.find(x=>x.id===id)||PROFILES[0];PID=p.id;NAME=p.name;GEN=genOf(p.name);KEY=p.key;const [y,m,d]=p.birth.split('-').map(Number);BIRTH=new Date(y,m-1,d);
+  lastAct=null;saveProfiles();load();document.title=GEN+' Schlaf-Tracker';$('#hName').textContent=GEN+' Schlaf';$$('.nm').forEach(e=>e.textContent='was hilft '+NAME+'?');renderProfiles()}
+function renderProfiles(){$('#profiles').innerHTML=PROFILES.map(p=>'<button data-prof="'+esc(p.id)+'" aria-pressed="'+(p.id===PID)+'"><span class="av">'+esc(p.name.slice(0,1).toUpperCase())+'</span>'+esc(p.name)+'</button>').join('')+'<button data-prof="+" aria-label="Profil hinzufügen">+ Profil</button>'}
+let profEdit=null;
+function openProf(id){profEdit=id;const p=id?PROFILES.find(x=>x.id===id):null;$('#pT').textContent=p?'Profil ändern':'Neues Profil';$('#pName').value=p?p.name:'';$('#pBirth').value=p?p.birth:'';
+  $('#pErr').hidden=true;$('#pDel').hidden=!p||PROFILES.length<2;$('#pDel').textContent='Profil löschen';$('#pDel').dataset.arm='';$('#ovProf').classList.add('on')}
+$('#profiles').addEventListener('click',e=>{const b=e.target.closest('[data-prof]');if(!b)return;const id=b.dataset.prof;
+  if(id==='+')return openProf(null);if(id===PID)return openProf(id);useProfile(id);renderAll();toast(NAME+' ausgewählt')});
+$('#pSave').onclick=()=>{const n=$('#pName').value.trim(),b=$('#pBirth').value,err=t=>{$('#pErr').textContent=t;$('#pErr').hidden=false};
+  if(!n)return err('Bitte einen Namen eingeben.');if(!/^\d{4}-\d{2}-\d{2}$/.test(b))return err('Bitte das Geburtsdatum wählen.');if(new Date(b)>new Date())return err('Das Geburtsdatum liegt in der Zukunft.');
+  if(profEdit){const p=PROFILES.find(x=>x.id===profEdit);p.name=n;p.birth=b}else{const id='p'+newId();PROFILES.push({id,name:n,birth:b,key:'schlaf-'+id+'-v1'});profEdit=id}
+  $('#ovProf').classList.remove('on');useProfile(profEdit);renderAll();toast('Profil gespeichert')};
+$('#pCancel').onclick=()=>$('#ovProf').classList.remove('on');
+$('#pDel').onclick=()=>{const b=$('#pDel');if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Wirklich löschen? Alle Einträge gehen verloren';return}
+  const p=PROFILES.find(x=>x.id===profEdit);if(!p)return;try{localStorage.removeItem(p.key)}catch(e){}PROFILES=PROFILES.filter(x=>x.id!==p.id);$('#ovProf').classList.remove('on');useProfile(PROFILES[0].id);renderAll();toast('Profil gelöscht')};
+
 /* ---------- Start ---------- */
-load();window.addEventListener('storage',e=>{if(e.key===KEY){load();renderAll()}});
+loadProfiles();useProfile(PID);window.addEventListener('storage',e=>{if(e.key===KEY){load();renderAll()}});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 setView(location.hash.slice(1));renderAll();
