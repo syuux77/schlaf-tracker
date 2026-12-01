@@ -468,7 +468,7 @@ function renderHero(){
   $('#mode').textContent=modeT;$('#big').textContent=big;$('#info').textContent=info;$('#tips').innerHTML=tips;
   const verb={start:'eingeschlafen',end:'aufgewacht',wake:'wach geworden',resleep:'eingeschlafen'}[pri];
   let h='<button class="pri" data-a="'+pri+'">'+LABEL[pri]+'</button>'+
-    '<div class="quick"><span>Schon '+verb+'?</span><button data-q="5" data-qa="'+pri+'">vor 5 Min</button><button data-q="15" data-qa="'+pri+'">vor 15 Min</button><button data-q="30" data-qa="'+pri+'">vor 30 Min</button><button data-q="wheel" data-qa="'+pri+'">Uhrzeit …</button></div>';
+    '<div class="quick"><span>Schon '+verb+'?</span><button data-q="5" data-qa="'+pri+'">vor 5 Min</button><button data-q="15" data-qa="'+pri+'">vor 15 Min</button><button data-q="30" data-qa="'+pri+'">vor 30 Min</button><button data-q="wheel" data-qa="'+pri+'">Uhrzeit</button></div>';
   if(sec)h+='<button class="sec" data-a="'+sec+'">'+(m==='night'?'Morgens aufgestanden':'Aufgestanden (Morgen)')+'</button>';
   if(lastAct&&now-lastAct.when<120000&&byId(lastAct.id))h+='<div class="confirm"><span>✓ '+LABEL[lastAct.a]+' um '+fT(lastAct.t)+'</span><button data-fix>Zeit ändern</button></div>';
   $('#actions').innerHTML=h;
